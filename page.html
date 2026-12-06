@@ -2,37 +2,30 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
 <style>
-/* Layout: a light table. Work is laid out like frames on a contact sheet, each tagged with a slate line (format · length · tool). */
+/* Layout: the Nutravey Visual Brand Bible as a web page. Ivory pages with a running header and footer, berry kickers over sentence-case serif titles, white rounded cards, aubergine caption bars. Light only, like the book. */
 :root {
-  --paper: #ECEBE7;      /* lightbox ground */
-  --sheet: #F8F8F6;      /* card / frame */
-  --ink: #16151A;
-  --muted: #5F5D66;
-  --rule: rgba(22, 21, 26, .16);
-  --mag: #C8156A;        /* process magenta: registration + highlights */
-  --mag-soft: rgba(200, 21, 106, .12);
-  --nv-deep: #1A0518;    /* Nutravey case study band (fixed, both themes) */
-  --nv-lift: #2D0F2A;
-  --nv-cream: #F2ECE0;
-  --nv-muted: #C9B9C4;
-  --nv-sand: #E8DDD0;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #111013; --sheet: #1B1A1F; --ink: #EDECE9; --muted: #A09DA8;
-    --rule: rgba(237, 236, 233, .16); --mag: #F0549B; --mag-soft: rgba(240, 84, 155, .16);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #111013; --sheet: #1B1A1F; --ink: #EDECE9; --muted: #A09DA8;
-  --rule: rgba(237, 236, 233, .16); --mag: #F0549B; --mag-soft: rgba(240, 84, 155, .16);
-  color-scheme: dark;
+  --paper: #F6F1EA;      /* book page */
+  --sheet: #FFFFFF;      /* cards */
+  --ink: #251B20;        /* Ink */
+  --muted: #6E6468;
+  --rule: rgba(37, 27, 32, .14);
+  --mag: #6B263F;        /* Berry: kickers, accents */
+  --mag-soft: #F2E4E6;   /* rule callout */
+  --bar: #3D1A2B;        /* caption bars */
+  --petal: #F4DDE2;
+  --blush: #E8B8C5;
+  --lemon: #F2DD86;
+  --nv-deep: #3A1729;    /* case study band */
+  --nv-lift: #4A2236;
+  --nv-cream: #F7F3ED;   /* Ivory */
+  --nv-muted: #D9C4CC;
+  --nv-sand: #EFE6DA;
+  --display: "Noto Serif", Georgia, "Times New Roman", serif;
+  --body: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Lato", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -291,6 +284,126 @@ dialog img { max-height: 84vh; width: auto; max-width: 100%; margin: 0 auto; bor
 dialog p { color: #EDECE9; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-align: center; margin-top: 10px; }
 dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,.6); color: #fff; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 
+/* ── brand bible skin ── */
+body { font-variation-settings: normal; font-size: 16.5px; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: none; font-variation-settings: normal; letter-spacing: 0; }
+h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.1; }
+h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; }
+.label { font-family: var(--body); font-weight: 700; font-size: 11.5px; letter-spacing: .1em; color: var(--muted); }
+.label b { color: var(--mag); font-weight: 700; }
+.lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+.dim { color: var(--muted); }
+.fill { border-bottom-color: var(--blush); }
+
+/* running header / footer, as on every page of the book */
+.top { border-bottom: 0; }
+.top .wrap { padding-block: 22px 0; }
+.top .wrap::after { content: ""; flex-basis: 100%; height: 1px; background: var(--rule); margin-top: 4px; }
+.mark { font-family: var(--body); font-weight: 900; font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
+.top nav { font-size: 11px; }
+.foot { border-top: 0; margin-top: 24px; }
+.foot .wrap { border-top: 1px solid var(--rule); padding-block: 16px 28px; }
+
+/* section openers: kicker, serif title, grey standfirst */
+.sechead { grid-template-columns: minmax(0, 1fr); gap: 12px; border-bottom: 0; padding-bottom: 0; margin-bottom: 32px; }
+.sechead .label { color: var(--mag); }
+.sechead .label b { color: var(--mag); }
+.sechead .lede { margin-top: 2px; }
+
+/* hero */
+.hero h1 { font-family: var(--display); font-weight: 400; text-transform: none; letter-spacing: -.01em; line-height: 1.02; font-size: clamp(50px, 6.4vw, 92px); }
+.hero h1 .reg { color: var(--mag); font-style: italic; }
+.hero .lede { color: var(--ink); font-size: 19px; }
+.slate { border: 0; border-radius: 14px; background: var(--sheet); box-shadow: 0 1px 2px rgba(37,27,32,.05); overflow: hidden; }
+.stripes { display: none; }
+.slate > div:nth-child(2), .slate > div:nth-child(3) { border-top: 0; }
+.slate .v { font-family: var(--display); font-weight: 400; font-size: 18px; }
+.slate > div:nth-child(odd) { border-right: 0; }
+.slate > div:nth-child(even):not(.wide) { border-right: 1px solid var(--rule); }
+.toggle { font-family: var(--body); font-weight: 700; font-size: 11px; letter-spacing: .1em; background: var(--sheet); border-color: var(--rule); }
+.toggle .dot { border-color: var(--mag); }
+.phone { border-radius: 14px; box-shadow: 0 16px 34px -22px rgba(37,27,32,.6); }
+.tc { font-family: var(--body); font-weight: 700; }
+.zones .tag { font-family: var(--body); font-weight: 700; background: var(--mag); }
+.reel h3 { font-size: 18px; }
+.reel .spec { font-family: var(--body); font-size: 13px; }
+
+/* image cards with an aubergine caption bar */
+.frame { gap: 0; border-radius: 12px; overflow: hidden; background: var(--bar); }
+.frame button { border-radius: 0; }
+.frame figcaption { background: var(--bar); color: #fff; padding: 10px 12px 11px; align-items: baseline; font-family: var(--body); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.frame figcaption .label { color: rgba(255,255,255,.62); font-size: 10px; }
+
+/* flavour cards, as in "Show taste; do not merely list flavours" */
+.flv { border-radius: 16px; padding: 18px 18px 20px; }
+.flv h3 { font-family: var(--display); font-weight: 400; text-transform: none; font-size: 26px; }
+.flv .stage { border-radius: 10px; }
+.flv .foot img { border-radius: 8px; }
+.flv .foot .label { font-family: var(--body); }
+.packspec { border-top: 1px solid var(--rule); }
+.packspec .n { font-family: var(--display); font-weight: 400; }
+
+/* rule cards: small berry kicker, uppercase title, short body */
+.ev, .steps > div, .plan > div, .clip { background: var(--sheet); border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(37,27,32,.05); }
+.ev h4, .steps h4, .clip h4, .plan h3 { font-family: var(--body); font-weight: 900; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
+.ev .when, .steps .num, .clip .tcode { font-family: var(--body); font-weight: 700; font-size: 11px; letter-spacing: .1em; color: var(--mag); }
+.ev .when b { color: var(--mag); }
+.ev .pic, .routes { background: #F3EEE7; }
+.routes figcaption { font-family: var(--body); font-weight: 700; }
+.ev.sum { background: var(--mag-soft); box-shadow: none; }
+.ev.sum li span:first-child { font-family: var(--body); font-weight: 700; }
+.trio { background: var(--nv-sand); }
+.steps > div { padding: 16px; border-top: 0; }
+.plan > div { padding: 18px 20px 20px; border-top: 0; }
+.plan h3 { margin: 0; }
+
+/* storyboard: white cards, timing in bold, as on the hero reel page */
+.ruler { border-color: var(--rule); background: repeating-linear-gradient(to right, var(--blush) 0 1px, transparent 1px calc(100% / 15)) bottom / 100% 8px no-repeat; }
+.ruler span { font-family: var(--body); font-weight: 700; }
+.timeline { gap: 10px; }
+.clip { padding: 0 0 14px; overflow: hidden; gap: 6px; }
+.clip:last-child { padding-right: 0; }
+.clip .clipimg { border-top: 0; border-radius: 0; margin-bottom: 6px; }
+.clip .tcode, .clip h4, .clip p { padding-inline: 12px; }
+.clip .tcode { font-size: 15px; color: var(--ink); letter-spacing: 0; }
+
+/* 12-shot list: aubergine bars under each frame */
+.shotlist figure { gap: 0; border-radius: 10px; overflow: hidden; background: var(--bar); }
+.shotlist img { border-radius: 0; }
+.shotlist figcaption { background: var(--bar); color: #fff; padding: 8px 10px 9px; font-family: var(--body); font-weight: 700; font-size: 10.5px; letter-spacing: .08em; }
+.shotlist figcaption b { color: #fff; }
+.shotlist figcaption b::after { content: " /"; }
+
+/* QC: one white card per check */
+.qc dl { border-top: 0; display: grid; gap: 8px; }
+.qc dl > div { background: var(--sheet); border: 0; border-radius: 12px; padding: 12px 16px; grid-template-columns: 110px minmax(0, 1fr); }
+.qc dt { font-family: var(--body); font-weight: 700; color: var(--mag); }
+.credit { background: var(--mag-soft); color: var(--mag); font-weight: 700; padding: 14px 18px; border-radius: 12px; font-size: 14px; }
+
+/* case study: the book's aubergine section pages */
+.case { background: var(--nv-deep); }
+.case .label { color: var(--nv-muted); }
+.case .label b, .case .sechead .label, .case .sechead .label b { color: var(--blush); }
+.case .lede { color: var(--nv-cream); }
+.case h2 .accent { color: var(--lemon); font-style: italic; }
+.facts .n { font-family: var(--display); font-weight: 400; }
+.ws .txt h3 { font-family: var(--display); }
+.ws .txt li::before { background: var(--blush); }
+.shots img { border-radius: 10px; }
+.result { border-radius: 14px; background: rgba(255,255,255,.04); }
+.result .row .to { font-family: var(--display); font-weight: 400; color: var(--lemon); }
+.result .row .pct { font-family: var(--body); font-weight: 700; color: var(--blush); }
+.pipeline { font-family: var(--body); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+.pipeline span + span::before { color: var(--blush); }
+
+/* range */
+.col { border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgba(37,27,32,.05); }
+.col.alt { background: var(--petal); border: 0; }
+.col.alt .skill { border-color: rgba(107,38,63,.15); }
+.skill strong { font-weight: 700; }
+.contact h2 { font-size: clamp(40px, 6vw, 76px); }
+dialog p, dialog button { font-family: var(--body); font-weight: 700; }
+
 /* responsive */
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -327,7 +440,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
   .shots.three img:nth-child(3) { display: none; }
   .slate { grid-template-columns: minmax(0, 1fr); }
   .slate > div { border-right: 0 !important; }
-  .slate > div:nth-child(2) { border-top: 1px solid var(--rule); }
+  .slate > div:nth-child(3) { border-top: 1px solid var(--rule); }
   .result .row { grid-template-columns: minmax(0, 1fr) auto auto; }
   .result .row .pct { grid-column: 1 / -1; }
   .ruler { display: none; }
@@ -344,7 +457,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
 
 <header class="top">
   <div class="wrap">
-    <span class="label"><b>●</b> Portfolio · 2026–27</span>
+    <span class="mark">portfolio</span>
     <nav class="label" aria-label="Sections">
       <a href="#graphics">Graphics</a>
       <a href="#packaging">Packaging</a>
@@ -407,7 +520,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
               <span class="tc">00:00:00:00</span>
               <div class="zones" aria-hidden="true"><div class="z bottom"></div><div class="z right"></div><span class="tag">UI ZONE</span></div>
             </div>
-            <h3>Black Friday teaser</h3>
+            <h3>Black Friday</h3>
             <p class="spec">3D · 12 s · 30 fps<br>Blender 5.2 EEVEE, scene scripted in Python</p>
           </article>
         </div>
@@ -420,7 +533,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">Graphics · <b>Campaign key visuals</b></span>
-        <h2>Posters that<br>stop the scroll</h2>
+        <h2>Posters that stop the scroll</h2>
         <p class="lede dim">Feed posts and posters for the “Revive your ritual” campaign. Each pairs one image with one line, and the type sits where it won’t fight the subject. Tap any frame to see it full size.</p>
       </div>
       <div class="grid4" id="gallery">
@@ -440,7 +553,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">Graphics · <b>Packaging</b></span>
-        <h2>One system,<br>three flavours</h2>
+        <h2>One system, three flavours</h2>
         <p class="lede dim">Cartons and sachets for three flavours. The layout stays fixed and only the colour field changes, so the range reads as one family on a shelf and in a feed.</p>
       </div>
       <div class="flavours">
@@ -549,7 +662,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">Process · <b>From the Visual Brand Bible</b></span>
-        <h2>Brief, shoot,<br>edit, check</h2>
+        <h2>Brief, shoot, edit, check</h2>
         <p class="lede dim">I plan a reel before I shoot it: a timed storyboard, a fixed shot list, then a set of checks before anything goes out. One shoot then feeds reels, covers, the website and ads.</p>
       </div>
 
@@ -618,7 +731,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">Case study · <b>Nutravey</b> · UAE · 2026</span>
-        <h2>A brand I built<br><span class="accent">from zero</span></h2>
+        <h2>A brand I built <span class="accent">from zero</span></h2>
         <p class="lede">Nutravey is an electrolyte drink mix sold in the UAE. I did the work of a small agency myself: identity, packaging, the store, the content and the ads. This is the experience I would bring to campus.</p>
       </div>
 
@@ -687,7 +800,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">Range</span>
-        <h2>The job,<br>and then some</h2>
+        <h2>The job, and then some</h2>
         <p class="lede dim">The left column is the role you’re hiring for. The right column is what you get on top, without hiring anyone else.</p>
       </div>
       <div class="range">
@@ -715,7 +828,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
     <div class="wrap">
       <div class="sechead">
         <span class="label">If you hire me · <b>First month</b></span>
-        <h2>What I’d do<br>first</h2>
+        <h2>What I’d do first</h2>
         <p class="lede dim">A starting plan. I’d adjust it after the first week of listening to the team.</p>
       </div>
       <div class="plan">
@@ -729,7 +842,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
   <section class="contact" id="contact">
     <div class="wrap">
       <span class="label">Contact</span>
-      <h2 style="margin-top:14px">Let’s make<br>the next one</h2>
+      <h2 style="margin-top:14px">Let’s make the next one</h2>
       <div class="slate">
         <div class="stripes" aria-hidden="true"></div>
         <div><span class="label">Email</span><div class="v"><span class="fill" data-fill="email">you@university.edu</span></div></div>
@@ -743,7 +856,7 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
 
 <footer class="foot">
   <div class="wrap label">
-    <span>All work shown: Nutravey, 2026</span>
+    <span>Portfolio • Photo, graphics &amp; video • 2026–27</span>
     <span>Reels muted · tap to play or pause</span>
   </div>
 </footer>
