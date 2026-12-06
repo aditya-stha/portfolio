@@ -251,6 +251,11 @@ figcaption b { color: var(--ink); font-weight: 500; }
 dialog video { display: block; max-height: 84vh; max-width: 100%; margin: 0 auto; border-radius: 8px; background: #0F0409; }
 dialog .lb__sound { right: auto; left: 8px; }
 
+.more { margin-top: 8px; }
+.more > summary { list-style: none; display: inline-block; margin-bottom: 28px; }
+.more > summary::-webkit-details-marker { display: none; }
+.more[open] > summary { background: var(--ink); color: var(--bg); }
+
 /* lightbox */
 dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; color: #FCF9F6; }
 dialog::backdrop { background: rgba(15, 4, 9, .9); }
@@ -302,15 +307,12 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     <a href="#showreel"><span>01</span>Showreel</a>
     <a href="#social"><span>02</span>Social and film</a>
     <a href="#graphics"><span>03</span>Graphics</a>
-    <a href="#logo"><span>04</span>Logo</a>
+    <a href="#photo"><span>04</span>Photo</a>
     <a href="#packaging"><span>05</span>Packaging</a>
-    <a href="#website"><span>06</span>Website</a>
-    <a href="#motion"><span>07</span>Motion</a>
-    <a href="#process"><span>08</span>Process</a>
-    <a href="#case"><span>09</span>Case study</a>
-    <a href="#range"><span>10</span>Range</a>
-    <a href="#first-month"><span>11</span>First month</a>
-    <a href="#contact"><span>12</span>Contact</a>
+    <a href="#logo"><span>06</span>Logo</a>
+    <a href="#website"><span>07</span>Website</a>
+    <a href="#motion"><span>08</span>Motion</a>
+    <a href="#about"><span>09</span>About and contact</a>
   </nav>
   <div class="rail__foot">
     <button class="pill" id="themeBtn" type="button">Light</button>
@@ -380,7 +382,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
         </figure>
       </div>
       <h3 style="margin-top:40px">More reels from the shoots</h3>
-      <div class="gallery gallery--uniform" style="--cols:5"><figure><button class="fig__zoom" type="button" data-cap="Clip 1 · 10 s" data-video="assets/bb/shoot/clip-1.mp4"><img src="assets/bb/shoot/clip-1.jpg" alt="Clip 1" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 1 · 10 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 2 · 5 s" data-video="assets/bb/shoot/clip-2.mp4"><img src="assets/bb/shoot/clip-2.jpg" alt="Clip 2" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 2 · 5 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 3 · 8 s" data-video="assets/bb/shoot/clip-3.mp4"><img src="assets/bb/shoot/clip-3.jpg" alt="Clip 3" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 3 · 8 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 4 · 10 s" data-video="assets/bb/shoot/clip-4.mp4"><img src="assets/bb/shoot/clip-4.jpg" alt="Clip 4" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 4 · 10 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 5 · 7 s" data-video="assets/bb/shoot/clip-5.mp4"><img src="assets/bb/shoot/clip-5.jpg" alt="Clip 5" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 5 · 7 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 6 · 9 s" data-video="assets/bb/shoot/clip-6.mp4"><img src="assets/bb/shoot/clip-6.jpg" alt="Clip 6" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 6 · 9 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 7 · 20 s" data-video="assets/bb/shoot/clip-7.mp4"><img src="assets/bb/shoot/clip-7.jpg" alt="Clip 7" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 7 · 20 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 8 · 11 s" data-video="assets/bb/shoot/clip-8.mp4"><img src="assets/bb/shoot/clip-8.jpg" alt="Clip 8" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 8 · 11 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Clip 9 · 11 s" data-video="assets/bb/shoot/clip-9.mp4"><img src="assets/bb/shoot/clip-9.jpg" alt="Clip 9" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Clip 9 · 11 s</span></figcaption></figure></div>
+      <div class="gallery gallery--uniform" style="--cols:5"><figure><button class="fig__zoom" type="button" data-cap="The pour · 10 s" data-video="assets/bb/shoot/clip-1.mp4"><img src="assets/bb/shoot/clip-1.jpg" alt="The pour" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>The pour · 10 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Revive your ritual · 5 s" data-video="assets/bb/shoot/clip-2.mp4"><img src="assets/bb/shoot/clip-2.jpg" alt="Revive your ritual" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Revive your ritual · 5 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Water · 8 s" data-video="assets/bb/shoot/clip-3.mp4"><img src="assets/bb/shoot/clip-3.jpg" alt="Water" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Water · 8 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Thirty sachets · 10 s" data-video="assets/bb/shoot/clip-4.mp4"><img src="assets/bb/shoot/clip-4.jpg" alt="Thirty sachets" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Thirty sachets · 10 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Revive, on water · 7 s" data-video="assets/bb/shoot/clip-5.mp4"><img src="assets/bb/shoot/clip-5.jpg" alt="Revive, on water" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Revive, on water · 7 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="The sachet · 9 s" data-video="assets/bb/shoot/clip-6.mp4"><img src="assets/bb/shoot/clip-6.jpg" alt="The sachet" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>The sachet · 9 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Arriving 21.07 · 20 s" data-video="assets/bb/shoot/clip-7.mp4"><img src="assets/bb/shoot/clip-7.jpg" alt="Arriving 21.07" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Arriving 21.07 · 20 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="The gradient · 11 s" data-video="assets/bb/shoot/clip-8.mp4"><img src="assets/bb/shoot/clip-8.jpg" alt="The gradient" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>The gradient · 11 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Light and shade · 11 s" data-video="assets/bb/shoot/clip-9.mp4"><img src="assets/bb/shoot/clip-9.jpg" alt="Light and shade" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>Light and shade · 11 s</span></figcaption></figure></div>
     </div>
   </section>
 
@@ -389,8 +391,16 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
       <div class="chapter__head">
         <span class="label">02</span>
         <h2>Social and film</h2>
-        <p>Three sets of posts, stories and reels for Nutravey’s Instagram, from the first set in October 2025 to the 2026 posts and reels. Open any reel to play it.</p>
+        <p>Posts, stories and reels I made for Nutravey’s Instagram across three sets, October 2025 to September 2026. A selection first; open the full sets below. Tap any reel to play it.</p>
       </div>
+      <div class="block">
+        <span class="label">Selected</span>
+        <h3>Reels</h3>
+        <div class="gallery gallery--uniform" style="--cols:6"><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-1 · 41 s" data-video="assets/bb/social/video/m3-r-1.mp4"><img src="assets/bb/social/video/m3-r-1.jpg" alt="M-3 · r-1 · 41 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-1 · 41 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-2 · 22 s" data-video="assets/bb/social/video/m3-r-2.mp4"><img src="assets/bb/social/video/m3-r-2.jpg" alt="M-3 · r-2 · 22 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-2 · 22 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-4 · 35 s" data-video="assets/bb/social/video/m3-r-4.mp4"><img src="assets/bb/social/video/m3-r-4.jpg" alt="M-3 · r-4 · 35 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-4 · 35 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-2 · energy · 32 s" data-video="assets/bb/social/video/m2-reel-1-energy.mp4"><img src="assets/bb/social/video/m2-reel-1-energy.jpg" alt="M-2 · energy · 32 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · energy · 32 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-2 · reel 4 · 24 s" data-video="assets/bb/social/video/m2-reel-4.mp4"><img src="assets/bb/social/video/m2-reel-4.jpg" alt="M-2 · reel 4 · 24 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · reel 4 · 24 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · reel 4 · 38 s" data-video="assets/bb/social/video/m1-reel-4.mp4"><img src="assets/bb/social/video/m1-reel-4.jpg" alt="M-1 · reel 4 · 38 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-1 · reel 4 · 38 s</span></figcaption></figure></div>
+      </div>
+      <details class="more">
+        <summary class="pill">Show all three sets</summary>
+        
       <div class="block">
         <span class="label">M-1 · October 2025 · the first set</span>
         <h3>Posts</h3>
@@ -411,6 +421,8 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
         <h3 style="margin-top:36px">Reels</h3>
         <div class="gallery gallery--uniform" style="--cols:4;"><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-1 · 41 s" data-video="assets/bb/social/video/m3-r-1.mp4"><img src="assets/bb/social/video/m3-r-1.jpg" alt="M-3 · r-1 · 41 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-1 · 41 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-2 · 22 s" data-video="assets/bb/social/video/m3-r-2.mp4"><img src="assets/bb/social/video/m3-r-2.jpg" alt="M-3 · r-2 · 22 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-2 · 22 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-4 · 35 s" data-video="assets/bb/social/video/m3-r-4.mp4"><img src="assets/bb/social/video/m3-r-4.jpg" alt="M-3 · r-4 · 35 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-4 · 35 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-6 · 9 s" data-video="assets/bb/social/video/m3-r-6.mp4"><img src="assets/bb/social/video/m3-r-6.jpg" alt="M-3 · r-6 · 9 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-6 · 9 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-7 · 15 s" data-video="assets/bb/social/video/m3-r-7.mp4"><img src="assets/bb/social/video/m3-r-7.jpg" alt="M-3 · r-7 · 15 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-7 · 15 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-9 · 13 s" data-video="assets/bb/social/video/m3-r-9.mp4"><img src="assets/bb/social/video/m3-r-9.jpg" alt="M-3 · r-9 · 13 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-9 · 13 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-10 · 24 s" data-video="assets/bb/social/video/m3-r-10.mp4"><img src="assets/bb/social/video/m3-r-10.jpg" alt="M-3 · r-10 · 24 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-10 · 24 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-3 · 37 s" data-video="assets/bb/social/video/m3-r-3.mp4"><img src="assets/bb/social/video/m3-r-3.jpg" alt="M-3 · r-3 · 37 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-3 · 37 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-5 · 15 s" data-video="assets/bb/social/video/m3-r-5.mp4"><img src="assets/bb/social/video/m3-r-5.jpg" alt="M-3 · r-5 · 15 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-5 · 15 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-8 · 19 s" data-video="assets/bb/social/video/m3-r-8.mp4"><img src="assets/bb/social/video/m3-r-8.jpg" alt="M-3 · r-8 · 19 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-8 · 19 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-11 · 22 s" data-video="assets/bb/social/video/m3-r-11.mp4"><img src="assets/bb/social/video/m3-r-11.jpg" alt="M-3 · r-11 · 22 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-11 · 22 s</span></figcaption></figure></div>
       </div>
+
+      </details>
     </div>
   </section>
 
@@ -434,54 +446,28 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     </div>
   </section>
 
-  <section class="chapter" id="logo">
+  <section class="chapter" id="photo">
     <div class="wrap">
       <div class="chapter__head">
         <span class="label">04</span>
-        <h2>Logo</h2>
-        <p>A custom wordmark, drawn on a grid rather than typed in a font. Every curve is decided, and the same proportions hold at every size, from a sachet to a shop front.</p>
+        <h2>Photo</h2>
+        <p>Product and lifestyle photography from the shoots, edited and graded, with the campaign line set on each frame.</p>
       </div>
       <div class="block">
-        <span class="label">Construction</span>
-        <div class="construct"><img src="assets/bb/logo/construction-grid.jpg" alt="The nutravey wordmark drawn over its construction grid" loading="lazy"></div>
-        <p class="note" style="margin-top:20px">Letter widths, stroke and the counters of n, u, a and e all sit on one grid, so the word reads evenly and holds together when it is small.</p>
+        <div class="gallery gallery--fit" style="--cols:5;--ar:4 / 5"><figure><button class="fig__zoom" type="button" data-cap="Sachets on ice"><img src="assets/bb/shoot/photo-1.jpg" alt="Sachets on ice" loading="lazy"></button><figcaption><span>Sachets on ice</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="It can be one glass"><img src="assets/bb/shoot/photo-2.jpg" alt="It can be one glass" loading="lazy"></button><figcaption><span>It can be one glass</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="It can be five minutes"><img src="assets/bb/shoot/photo-3.jpg" alt="It can be five minutes" loading="lazy"></button><figcaption><span>It can be five minutes</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="The moment you create for yourself"><img src="assets/bb/shoot/photo-4.jpg" alt="The moment you create for yourself" loading="lazy"></button><figcaption><span>The moment you create for yourself</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="A ritual is intentional"><img src="assets/bb/shoot/photo-5.jpg" alt="A ritual is intentional" loading="lazy"></button><figcaption><span>A ritual is intentional</span></figcaption></figure></div>
+        
+        
       </div>
+
       <div class="block">
-        <span class="label">The four lockups</span>
-        <div class="gallery gallery--bare" style="--cols:4">
-          <figure><button class="fig__zoom" type="button" data-cap="Black on white"><img src="assets/bb/logo/lockup-black-on-white.svg" alt="Black on white" loading="lazy"></button><figcaption><span>Black on white</span></figcaption></figure>
-          <figure><button class="fig__zoom" type="button" data-cap="Off-white on maroon"><img src="assets/bb/logo/lockup-offwhite-on-maroon.svg" alt="Off-white on maroon" loading="lazy"></button><figcaption><span>Off-white on maroon</span></figcaption></figure>
-          <figure><button class="fig__zoom" type="button" data-cap="White on black"><img src="assets/bb/logo/lockup-white-on-black.svg" alt="White on black" loading="lazy"></button><figcaption><span>White on black</span></figcaption></figure>
-          <figure><button class="fig__zoom" type="button" data-cap="Maroon on off-white"><img src="assets/bb/logo/lockup-maroon-on-offwhite.svg" alt="Maroon on off-white" loading="lazy"></button><figcaption><span>Maroon on off-white</span></figcaption></figure>
-        </div>
-        <div class="cols cols--side" style="margin-top:28px;align-items:center">
-          <div class="favicon"><img src="assets/bb/logo/nutravey-favicon.svg" alt="The n favicon" loading="lazy"></div>
-          <p>The n, cut from the wordmark, is the favicon and app icon: oxblood behind, off-white letter.</p>
-        </div>
-      </div>
-      <div class="block">
-        <span class="label">Brand book, version 1 · July 2025</span>
-        <div class="gallery gallery--fit" style="--cols:3;--ar:16 / 9"><figure><button class="fig__zoom" type="button" data-cap="Logo construction, clear space and colour"><img src="assets/bb/book/page-012.jpg" alt="Logo construction, clear space and colour" loading="lazy"></button><figcaption><span>Logo construction, clear space and colour</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Incorrect usage"><img src="assets/bb/book/page-015.jpg" alt="Incorrect usage" loading="lazy"></button><figcaption><span>Incorrect usage</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Product line identity: HYDRATE by nutravey"><img src="assets/bb/book/page-013.jpg" alt="Product line identity: HYDRATE by nutravey" loading="lazy"></button><figcaption><span>Product line identity: HYDRATE by nutravey</span></figcaption></figure></div>
-      </div>
-      <div class="block">
-        <div class="cols cols--side">
-          <div>
-            <span class="label">Architecture · one master brand, one ritual each</span>
-            <p class="quote" style="margin-top:14px">Each line is named for the ritual it serves, in plain words.</p>
-            <p style="margin-top:14px">New lines take their own colour world inside the same voice and the same pack structure. On the UAE pack the Hydration line carries the HYDRATE by nutravey lockup.</p>
-          </div>
-          <div class="lines">
-            <div class="card"><h4>Hydration</h4><p>Electrolytes and vitamins, one sachet a day.</p><span><span class="chip chip--solid">Current</span></span></div>
-            <div class="card"><h4>Collagen</h4><p>Coming.</p></div>
-            <div class="card"><h4>Protein</h4><p>Coming.</p></div>
-            <div class="card"><h4>Glow</h4><p>Coming.</p></div>
-            <div class="card"><h4>Sleep</h4><p>Coming.</p></div>
-            <div class="card"><h4>Gut</h4><p>Coming.</p></div>
-          </div>
-        </div>
-        <div class="cols cols--side" style="margin-top:36px">
-          <div><span class="label">History <span class="chip">2025</span></span><p style="margin-top:12px">Brand book, July 2025: HYDRATE, then GLOW (a collagen shot) and FOCUS (a nootropic). Kept as a guide to the thinking behind the lines, not as names.</p></div>
-          <div class="gallery " style="--cols:1;"><figure><button class="fig__zoom" type="button" data-cap="Brand architecture logic, 2025"><img src="assets/bb/book/page-009.jpg" alt="Brand architecture logic, 2025" loading="lazy"></button><figcaption><span>Brand architecture logic, 2025</span></figcaption></figure></div>
+        <span class="label">Workflow · 6 steps</span>
+        <div class="cols cols--3">
+          <div class="card"><span class="label">01</span><h4>Approved sources</h4><p>Logos, brand guide, packaging front and back, nutrient panels, approved claims.</p></div>
+          <div class="card"><span class="label">02</span><h4>Raw product files</h4><p>Every flavour: box, sachet front and back, cut-out packshot, high-res photos.</p></div>
+          <div class="card"><span class="label">03</span><h4>Business facts</h4><p>Product links, current price, bundles, delivery areas, support contact.</p></div>
+          <div class="card"><span class="label">04</span><h4>Creative input</h4><p>Series, audience, goal, aspect ratio, hook, call to action, platform.</p></div>
+          <div class="card"><span class="label">05</span><h4>Output package</h4><p>One master visual, two variants, cover, caption, Story cut-downs, editable source.</p></div>
+          <div class="card"><span class="label">06</span><h4>Human QA</h4><p>Check all text, exact packaging, crop, links and claims before sign-off.</p></div>
         </div>
       </div>
     </div>
@@ -603,10 +589,63 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     </div>
   </section>
 
-  <section class="chapter" id="website">
+  <section class="chapter" id="logo">
     <div class="wrap">
       <div class="chapter__head">
         <span class="label">06</span>
+        <h2>Logo</h2>
+        <p>A custom wordmark, drawn on a grid rather than typed in a font. Every curve is decided, and the same proportions hold at every size, from a sachet to a shop front.</p>
+      </div>
+      <div class="block">
+        <span class="label">Construction</span>
+        <div class="construct"><img src="assets/bb/logo/construction-grid.jpg" alt="The nutravey wordmark drawn over its construction grid" loading="lazy"></div>
+        <p class="note" style="margin-top:20px">Letter widths, stroke and the counters of n, u, a and e all sit on one grid, so the word reads evenly and holds together when it is small.</p>
+      </div>
+      <div class="block">
+        <span class="label">The four lockups</span>
+        <div class="gallery gallery--bare" style="--cols:4">
+          <figure><button class="fig__zoom" type="button" data-cap="Black on white"><img src="assets/bb/logo/lockup-black-on-white.svg" alt="Black on white" loading="lazy"></button><figcaption><span>Black on white</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Off-white on maroon"><img src="assets/bb/logo/lockup-offwhite-on-maroon.svg" alt="Off-white on maroon" loading="lazy"></button><figcaption><span>Off-white on maroon</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="White on black"><img src="assets/bb/logo/lockup-white-on-black.svg" alt="White on black" loading="lazy"></button><figcaption><span>White on black</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Maroon on off-white"><img src="assets/bb/logo/lockup-maroon-on-offwhite.svg" alt="Maroon on off-white" loading="lazy"></button><figcaption><span>Maroon on off-white</span></figcaption></figure>
+        </div>
+        <div class="cols cols--side" style="margin-top:28px;align-items:center">
+          <div class="favicon"><img src="assets/bb/logo/nutravey-favicon.svg" alt="The n favicon" loading="lazy"></div>
+          <p>The n, cut from the wordmark, is the favicon and app icon: oxblood behind, off-white letter.</p>
+        </div>
+      </div>
+      <div class="block">
+        <span class="label">Brand book, version 1 · July 2025</span>
+        <div class="gallery gallery--fit" style="--cols:3;--ar:16 / 9"><figure><button class="fig__zoom" type="button" data-cap="Logo construction, clear space and colour"><img src="assets/bb/book/page-012.jpg" alt="Logo construction, clear space and colour" loading="lazy"></button><figcaption><span>Logo construction, clear space and colour</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Incorrect usage"><img src="assets/bb/book/page-015.jpg" alt="Incorrect usage" loading="lazy"></button><figcaption><span>Incorrect usage</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Product line identity: HYDRATE by nutravey"><img src="assets/bb/book/page-013.jpg" alt="Product line identity: HYDRATE by nutravey" loading="lazy"></button><figcaption><span>Product line identity: HYDRATE by nutravey</span></figcaption></figure></div>
+      </div>
+      <div class="block">
+        <div class="cols cols--side">
+          <div>
+            <span class="label">Architecture · one master brand, one ritual each</span>
+            <p class="quote" style="margin-top:14px">Each line is named for the ritual it serves, in plain words.</p>
+            <p style="margin-top:14px">New lines take their own colour world inside the same voice and the same pack structure. On the UAE pack the Hydration line carries the HYDRATE by nutravey lockup.</p>
+          </div>
+          <div class="lines">
+            <div class="card"><h4>Hydration</h4><p>Electrolytes and vitamins, one sachet a day.</p><span><span class="chip chip--solid">Current</span></span></div>
+            <div class="card"><h4>Collagen</h4><p>Coming.</p></div>
+            <div class="card"><h4>Protein</h4><p>Coming.</p></div>
+            <div class="card"><h4>Glow</h4><p>Coming.</p></div>
+            <div class="card"><h4>Sleep</h4><p>Coming.</p></div>
+            <div class="card"><h4>Gut</h4><p>Coming.</p></div>
+          </div>
+        </div>
+        <div class="cols cols--side" style="margin-top:36px">
+          <div><span class="label">History <span class="chip">2025</span></span><p style="margin-top:12px">Brand book, July 2025: HYDRATE, then GLOW (a collagen shot) and FOCUS (a nootropic). Kept as a guide to the thinking behind the lines, not as names.</p></div>
+          <div class="gallery " style="--cols:1;"><figure><button class="fig__zoom" type="button" data-cap="Brand architecture logic, 2025"><img src="assets/bb/book/page-009.jpg" alt="Brand architecture logic, 2025" loading="lazy"></button><figcaption><span>Brand architecture logic, 2025</span></figcaption></figure></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="website">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">07</span>
         <h2>Website</h2>
         <p>nutravey.com, designed and built on Shopify with custom sections, in the same system as the pack: oxblood and cream, LEMONMILK headlines, mono labels and the flavour colours.</p>
       </div>
@@ -624,7 +663,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <section class="chapter" id="motion">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">07</span>
+        <span class="label">08</span>
         <h2>Motion</h2>
         <p>One entrance language for the whole site: things glide up and settle. Everything else holds still unless a hand is on it. These are live, on this page.</p>
       </div>
@@ -671,60 +710,13 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     </div>
   </section>
 
-
-  <section class="chapter" id="process">
-    <div class="wrap">
-      <div class="chapter__head">
-        <span class="label">08</span>
-        <h2>Process</h2>
-        <p>I plan a reel before I shoot it: the shoot, then a set of checks before anything goes out. One shoot then feeds reels, covers, the website and ads.</p>
-      </div>
-
-      <div class="block">
-        <span class="label">Shoot · photos</span>
-        <h3>From the shoots</h3>
-        <div class="gallery gallery--fit" style="--cols:5;--ar:4 / 5"><figure><button class="fig__zoom" type="button" data-cap="Sachets on ice"><img src="assets/bb/shoot/photo-1.jpg" alt="Sachets on ice" loading="lazy"></button><figcaption><span>Sachets on ice</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="It can be one glass"><img src="assets/bb/shoot/photo-2.jpg" alt="It can be one glass" loading="lazy"></button><figcaption><span>It can be one glass</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="It can be five minutes"><img src="assets/bb/shoot/photo-3.jpg" alt="It can be five minutes" loading="lazy"></button><figcaption><span>It can be five minutes</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="The moment you create for yourself"><img src="assets/bb/shoot/photo-4.jpg" alt="The moment you create for yourself" loading="lazy"></button><figcaption><span>The moment you create for yourself</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="A ritual is intentional"><img src="assets/bb/shoot/photo-5.jpg" alt="A ritual is intentional" loading="lazy"></button><figcaption><span>A ritual is intentional</span></figcaption></figure></div>
-        
-        
-      </div>
-
-      <div class="block">
-        <span class="label">Workflow · 6 steps</span>
-        <div class="cols cols--3">
-          <div class="card"><span class="label">01</span><h4>Approved sources</h4><p>Logos, brand guide, packaging front and back, nutrient panels, approved claims.</p></div>
-          <div class="card"><span class="label">02</span><h4>Raw product files</h4><p>Every flavour: box, sachet front and back, cut-out packshot, high-res photos.</p></div>
-          <div class="card"><span class="label">03</span><h4>Business facts</h4><p>Product links, current price, bundles, delivery areas, support contact.</p></div>
-          <div class="card"><span class="label">04</span><h4>Creative input</h4><p>Series, audience, goal, aspect ratio, hook, call to action, platform.</p></div>
-          <div class="card"><span class="label">05</span><h4>Output package</h4><p>One master visual, two variants, cover, caption, Story cut-downs, editable source.</p></div>
-          <div class="card"><span class="label">06</span><h4>Human QA</h4><p>Check all text, exact packaging, crop, links and claims before sign-off.</p></div>
-        </div>
-      </div>
-
-      <div class="block">
-        <div class="cols cols--side">
-          <div><span class="label">Quality control</span><p class="quote" style="margin-top:14px">Nothing ships until it passes seven checks.</p></div>
-          <dl class="qc">
-            <div><dt>Product</dt><dd>Real high-res product with exact sachet proportions, text and flavour.</dd></div>
-            <div><dt>Nutrition</dt><dd>Numbers and serving guidance copied from the latest approved UAE label.</dd></div>
-            <div><dt>People</dt><dd>No made-up testimonials. Permission from anyone identifiable on camera.</dd></div>
-            <div><dt>Licensing</dt><dd>Music and imagery cleared for the platform and for ads.</dd></div>
-            <div><dt>Delivery</dt><dd>Any delivery promise matches what the business can actually fulfil.</dd></div>
-            <div><dt>Tracking</dt><dd>Working links, UTM tags, Shopify and Meta events firing.</dd></div>
-            <div><dt>Review</dt><dd>A named owner approves the artwork before it’s posted or used in ads.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="case">
+  <section class="chapter" id="about">
     <div class="wrap">
       <div class="chapter__head">
         <span class="label">09</span>
-        <h2>A brand I built from zero</h2>
-        <p>Nutravey is an electrolyte drink mix sold in the UAE. I worked across identity, packaging, the store, the content and the ads, as part of a large team. This is the experience I’d bring to campus.</p>
+        <h2>About and contact</h2>
+        <p>All the work here is for Nutravey, an electrolyte drink mix sold in the UAE. I worked across identity, packaging, the store, the content and the ads, as part of a large team.</p>
       </div>
-
       <div class="block">
         <div class="cols cols--4 cols--keep2">
           <div class="stack"><span class="big">106</span><span>pages in the visual brand guide</span></div>
@@ -733,44 +725,6 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
           <div class="stack"><span class="big">19</span><span>reels across three content sets</span></div>
         </div>
       </div>
-
-      <div class="block">
-        <div class="cols cols--side">
-          <div>
-            <span class="label">Brand</span>
-            <p class="quote" style="margin-top:14px">I wrote the rules first, so every later post could be made fast and still look like the brand.</p>
-            <ul class="plain" style="margin-top:18px">
-              <li>Wordmark, type pairing and colour system</li>
-              <li>Photography rules and six repeatable post layouts</li>
-              <li>Claims rules: nothing beyond what the label supports</li>
-            </ul>
-          </div>
-          <div class="gallery gallery--fit" style="--cols:3;--ar:1000 / 1414">
-            <figure><button class="fig__zoom" type="button" data-cap="Brand guide cover"><img src="assets/img/bible-p001.jpg" alt="Brand guide cover" loading="lazy"></button><figcaption><span>Cover</span></figcaption></figure>
-            <figure><button class="fig__zoom" type="button" data-cap="Six repeatable layouts"><img src="assets/img/bible-p021.jpg" alt="Brand guide page: six repeatable layouts" loading="lazy"></button><figcaption><span>Layouts</span></figcaption></figure>
-            <figure><button class="fig__zoom" type="button" data-cap="Find your flavour deck"><img src="assets/img/bible-p025.jpg" alt="Brand guide page: find your flavour" loading="lazy"></button><figcaption><span>Flavour deck</span></figcaption></figure>
-          </div>
-        </div>
-      </div>
-
-      <div class="block">
-        <div class="cols cols--side">
-          <div>
-            <span class="label">Web</span>
-            <p class="quote" style="margin-top:14px">I built the store, then rebuilt the home page around the buy box.</p>
-            <ul class="plain" style="margin-top:18px">
-              <li>nutravey.com on Shopify with custom sections</li>
-              <li>Headless Next.js storefront as a second build</li>
-              <li>Mobile first, because ad traffic is mostly phones</li>
-            </ul>
-          </div>
-          <div class="gallery" style="--cols:4">
-            <figure style="grid-column: span 3"><button class="fig__zoom" type="button" data-cap="nutravey.com · desktop"><img src="assets/img/site-desktop.jpg" alt="nutravey.com home page on desktop" loading="lazy"></button><figcaption><span>Desktop</span></figcaption></figure>
-            <figure><button class="fig__zoom" type="button" data-cap="nutravey.com · phone"><img src="assets/img/site-mobile.jpg" alt="nutravey.com home page on a phone" loading="lazy"></button><figcaption><span>Phone</span></figcaption></figure>
-          </div>
-        </div>
-      </div>
-
       <div class="block">
         <div class="cols cols--side">
           <div>
@@ -787,18 +741,23 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
             <p class="note" style="margin-top:16px">I read the numbers, moved the spend and wrote down what changed. On campus, that’s the difference between posting and knowing what works.</p>
           </div>
         </div>
+      
       </div>
-    </div>
-  </section>
+      <div class="block">
+        <span class="label">Workflow · 6 steps</span>
+        <div class="cols cols--3">
+          <div class="card"><span class="label">01</span><h4>Approved sources</h4><p>Logos, brand guide, packaging front and back, nutrient panels, approved claims.</p></div>
+          <div class="card"><span class="label">02</span><h4>Raw product files</h4><p>Every flavour: box, sachet front and back, cut-out packshot, high-res photos.</p></div>
+          <div class="card"><span class="label">03</span><h4>Business facts</h4><p>Product links, current price, bundles, delivery areas, support contact.</p></div>
+          <div class="card"><span class="label">04</span><h4>Creative input</h4><p>Series, audience, goal, aspect ratio, hook, call to action, platform.</p></div>
+          <div class="card"><span class="label">05</span><h4>Output package</h4><p>One master visual, two variants, cover, caption, Story cut-downs, editable source.</p></div>
+          <div class="card"><span class="label">06</span><h4>Human QA</h4><p>Check all text, exact packaging, crop, links and claims before sign-off.</p></div>
+        </div>
+      </div>
 
-  <section class="chapter" id="range">
-    <div class="wrap">
-      <div class="chapter__head">
-        <span class="label">10</span>
-        <h2>The job, and then some</h2>
-        <p>The left column is the role you’re hiring for. The right column is what comes with it, without hiring anyone else.</p>
-      </div>
-      <div class="cols cols--2">
+      <div class="block">
+        <span class="label">The role, and what comes with it</span>
+        <div class="cols cols--2">
         <div class="stack">
           <span class="label">The role <span class="chip chip--solid">Editing</span></span>
           <div class="card"><h4>Photo editing</h4><p>Retouching, colour grading and cut-outs, with consistent looks across a whole shoot.</p><span class="source">Lightroom · Photoshop</span></div>
@@ -814,36 +773,19 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
           <div class="card"><h4>Web</h4><p>Landing pages and sites, so an event or campaign has somewhere to send people.</p><span class="source">Shopify · Next.js</span></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="chapter" id="first-month">
-    <div class="wrap">
-      <div class="chapter__head">
-        <span class="label">11</span>
-        <h2>What I’d do first</h2>
-        <p>A starting plan. I’d adjust it after the first week of listening to the team.</p>
       </div>
-      <div class="cols cols--3">
-        <div class="card"><span class="label">Week 1</span><h4>Learn the house style</h4><p>Collect the logos, fonts and past work in one shared folder, and write a one-page guide so every poster and post starts from the same place.</p></div>
-        <div class="card"><span class="label">Weeks 2–3</span><h4>Templates and a recap format</h4><p>Event poster and social templates other offices can fill in, plus a reel format for event recaps I can turn around in 48 hours.</p></div>
-        <div class="card"><span class="label">Week 4</span><h4>Measure and report</h4><p>Track reach, saves and shares per post, and share a short monthly note on what worked so next month’s content gets better.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="contact">
-    <div class="wrap">
-      <div class="chapter__head">
-        <span class="label">12</span>
-        <h2>Let’s make the next one</h2>
-      </div>
-      <div class="cols cols--4 cols--keep2">
+      <div class="block">
+        <span class="label">Contact</span>
+        <div class="cols cols--4 cols--keep2">
         <div class="stack"><span class="label">Email</span><span class="fill" data-fill="email" style="color:var(--ink)">you@university.edu</span></div>
         <div class="stack"><span class="label">Live work</span><a href="https://www.nutravey.com" target="_blank" rel="noopener">nutravey.com</a></div>
       </div>
+
+      </div>
     </div>
   </section>
+
 
   <footer class="foot">
     <div class="wrap label"><span>Portfolio · Photo, graphics &amp; video · 2026–27</span><span>Reels muted · tap to play or pause</span></div>
