@@ -875,8 +875,6 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
       </div>
       <div class="cols cols--4 cols--keep2">
         <div class="stack"><span class="label">Email</span><span class="fill" data-fill="email" style="color:var(--ink)">you@university.edu</span></div>
-        <div class="stack"><span class="label">Phone</span><span class="fill" data-fill="phone" style="color:var(--ink)">+971 00 000 0000</span></div>
-        <div class="stack"><span class="label">Instagram</span><span class="fill" data-fill="instagram" style="color:var(--ink)">@yourhandle</span></div>
         <div class="stack"><span class="label">Live work</span><a href="https://www.nutravey.com" target="_blank" rel="noopener">nutravey.com</a></div>
       </div>
     </div>
@@ -897,7 +895,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
 
 <script>
 // Fill these in once, and every placeholder on the page updates.
-const ME = { name: "", study: "", email: "", phone: "", instagram: "" };
+const ME = { name: "Aditya Shanker Shrestha", study: "MMDA major, first year", email: "adshrestha@constructor.university", phone: "", instagram: "" };
 document.querySelectorAll("[data-fill]").forEach(el => { const v = ME[el.dataset.fill]; if (v) { el.textContent = v; el.classList.remove("fill"); } });
 
 // Theme pill: shows the theme it switches to, like the brand book.
