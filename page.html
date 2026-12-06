@@ -178,6 +178,79 @@ figcaption b { color: var(--ink); font-weight: 500; }
 .foot { border-top: .4px solid var(--rule); margin-top: 40px; }
 .foot .wrap { padding-block: 22px 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+
+/* reels in a uniform grid, like the brand book */
+.gallery--uniform { grid-auto-flow: dense; align-items: start; }
+.gallery--uniform .fig__zoom { aspect-ratio: 9 / 16; background: #0F0409; }
+.gallery--uniform .fig__zoom img { width: 100%; height: 100%; object-fit: contain; }
+.gallery--uniform .fig--wide { grid-column: span 2; }
+.gallery--uniform .fig--wide .fig__zoom { aspect-ratio: 16 / 9; }
+.fig__play { position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px 2px; border-radius: 999px; background: rgba(15, 4, 9, .72); color: #FCF9F6; pointer-events: none; }
+.fig__play::before { content: "▶"; font-size: 7px; margin-right: 5px; vertical-align: 1px; }
+.gallery--bare .fig__zoom { border: 0; background: transparent; }
+.gallery--bare.sachets .fig__zoom { display: flex; justify-content: center; }
+.gallery--bare.sachets .fig__zoom img { width: auto; max-height: 420px; }
+.gallery--bare figcaption { justify-content: center; }
+
+/* logo */
+.construct { background: #FCF9F6; border-radius: var(--radius); padding: 28px; }
+.construct img { width: 100%; }
+.favicon img { width: 96px; height: 96px; border-radius: 22px; }
+.lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lines .card { padding: 14px 14px 16px; }
+
+/* motion demos */
+.demo { border: .4px solid var(--rule); border-radius: var(--radius); }
+.entrance { position: relative; display: grid; gap: 14px; align-content: center; padding: 40px 32px; min-height: 300px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 40px 40px; }
+.entrance p { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: -.03em; line-height: 1.02; font-size: clamp(26px, 3vw, 40px); color: var(--ink); }
+.entrance .replay { position: absolute; right: 14px; top: 14px; }
+.rise { opacity: 0; translate: 0 40px; }
+.entrance.play .rise { animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.entrance.play .rise--blur { animation-name: riseBlur; }
+.entrance.play .rise:nth-child(2) { animation-delay: 90ms; }
+.entrance.play .rise:nth-child(3) { animation-delay: 180ms; }
+.entrance.play .rise:nth-child(4) { animation-delay: 270ms; }
+@keyframes rise { to { opacity: 1; translate: 0 0; } }
+@keyframes riseBlur { from { filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+.curve svg { width: 100%; max-width: 180px; height: auto; overflow: visible; }
+.curve path { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.curve .axis { stroke: var(--rule); }
+.curve .lin { stroke: var(--rule); stroke-dasharray: 3 3; }
+.curve .c { stroke: var(--ink); stroke-width: 1.5; }
+.curve .track { position: relative; height: 10px; border-bottom: .4px solid var(--rule); margin: 10px 0 6px; }
+.curve .track i { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: slide calc(var(--t) * 2.4) var(--ease) infinite; }
+@keyframes slide { 0%, 15% { left: 0; } 55%, 100% { left: calc(100% - 10px); } }
+.lift { border: .4px solid var(--rule); border-radius: var(--radius); padding: 14px; transition: translate .6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .6s cubic-bezier(0.22, 1, 0.36, 1); display: grid; gap: 10px; }
+.lift__img { overflow: hidden; border-radius: 8px; background: radial-gradient(circle at 50% 60%, rgba(201, 168, 16, .35), transparent 65%); }
+.lift__img img { transition: scale .7s cubic-bezier(0.22, 1, 0.36, 1); }
+.lift:hover { translate: 0 -8px; box-shadow: 0 16px 48px rgba(61, 19, 34, .1); }
+.lift:hover .lift__img img { scale: 1.04; }
+.tilt { perspective: 700px; aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; border: .4px solid var(--rule); border-radius: var(--radius); touch-action: none; }
+.tilt__panel { position: relative; overflow: hidden; width: 72%; padding: 18px; border-radius: 10px; background: #F2ECE0; color: #3D1322; display: grid; gap: 6px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s cubic-bezier(0.22, 1, 0.36, 1); }
+.tilt__panel .label { color: rgba(61, 19, 34, .72); }
+.tilt__panel b { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
+.tilt.on .tilt__panel { transition-duration: .16s; }
+.foil { position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 35%, rgba(255, 220, 240, .55) 45%, rgba(200, 240, 255, .5) 50%, rgba(255, 245, 200, .5) 55%, transparent 65%); translate: var(--fx, -30%) 0; opacity: 0; transition: opacity .6s, translate .6s; pointer-events: none; mix-blend-mode: soft-light; }
+.tilt.on .foil { opacity: 1; }
+.litgrid { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border: .4px solid var(--rule); border-radius: var(--radius); overflow: hidden; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 40px 40px; touch-action: none; }
+.litgrid > .label { position: absolute; left: 14px; bottom: 12px; }
+.litgrid__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; -webkit-mask-image: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), #000 30%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), #000 30%, transparent 100%); }
+.litgrid.on .litgrid__glow { opacity: 1; transition-duration: .12s; }
+.litgrid__glow i { position: absolute; inset: 0; background: conic-gradient(from 0deg at var(--x, 50%) var(--y, 50%), #ff9ad5, #9ad9ff, #b6ffcf, #fff3a0, #ffb3c8, #ff9ad5); -webkit-mask-image: linear-gradient(#000 1.5px, transparent 1.5px), linear-gradient(90deg, #000 1.5px, transparent 1.5px); -webkit-mask-size: 40px 40px; mask-image: linear-gradient(#000 1.5px, transparent 1.5px), linear-gradient(90deg, #000 1.5px, transparent 1.5px); mask-size: 40px 40px; }
+.reveal { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: var(--radius); overflow: hidden; cursor: pointer; border: .4px solid var(--rule); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 40px 40px; display: grid; place-items: center; }
+.reveal__water { position: absolute; inset: 0; background-size: cover; background-position: center; clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); transition: clip-path .95s cubic-bezier(0.65, 0, 0.35, 1); }
+.reveal.closed .reveal__water { clip-path: circle(0% at var(--x, 50%) var(--y, 50%)); }
+.reveal__hint { position: absolute; left: 14px; bottom: 12px; color: #FCF9F6; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; translate: none; }
+  .entrance.play .rise { animation: none; }
+  .curve .track i { animation: none; }
+  .reveal__water { transition: none; }
+}
+@media (max-width: 1000px) { .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery--uniform .fig--wide { grid-column: 1 / -1; } }
+dialog video { display: block; max-height: 84vh; max-width: 100%; margin: 0 auto; border-radius: 8px; background: #0F0409; }
+dialog .lb__sound { right: auto; left: 8px; }
+
 /* lightbox */
 dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; color: #FCF9F6; }
 dialog::backdrop { background: rgba(15, 4, 9, .9); }
@@ -227,13 +300,18 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <button class="pill rail__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="toc">Menu</button>
   <nav id="toc" aria-label="Chapters">
     <a href="#showreel"><span>01</span>Showreel</a>
-    <a href="#graphics"><span>02</span>Graphics</a>
-    <a href="#packaging"><span>03</span>Packaging</a>
-    <a href="#process"><span>04</span>Process</a>
-    <a href="#case"><span>05</span>Case study</a>
-    <a href="#range"><span>06</span>Range</a>
-    <a href="#first-month"><span>07</span>First month</a>
-    <a href="#contact"><span>08</span>Contact</a>
+    <a href="#social"><span>02</span>Social and film</a>
+    <a href="#graphics"><span>03</span>Graphics</a>
+    <a href="#logo"><span>04</span>Logo</a>
+    <a href="#packaging"><span>05</span>Packaging</a>
+    <a href="#website"><span>06</span>Website</a>
+    <a href="#motion"><span>07</span>Motion</a>
+    <a href="#print"><span>08</span>Print</a>
+    <a href="#process"><span>09</span>Process</a>
+    <a href="#case"><span>10</span>Case study</a>
+    <a href="#range"><span>11</span>Range</a>
+    <a href="#first-month"><span>12</span>First month</a>
+    <a href="#contact"><span>13</span>Contact</a>
   </nav>
   <div class="rail__foot">
     <button class="pill" id="themeBtn" type="button">Light</button>
@@ -305,10 +383,40 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     </div>
   </section>
 
-  <section class="chapter" id="graphics">
+  <section class="chapter" id="social">
     <div class="wrap">
       <div class="chapter__head">
         <span class="label">02</span>
+        <h2>Social and film</h2>
+        <p>Three sets of posts, stories and reels for Nutravey’s Instagram, from the first set in October 2025 to the 2026 posts and reels. Open any reel to play it.</p>
+      </div>
+      <div class="block">
+        <span class="label">M-1 · October 2025 · the first set</span>
+        <h3>Posts</h3>
+        <div class="gallery gallery--fit" style="--cols:3;--ar:4 / 5"><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 1"><img src="assets/bb/social/s1-post1.jpg" alt="M-1 · post 1" loading="lazy"></button><figcaption><span>M-1 · post 1</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 2"><img src="assets/bb/social/s1-post2.jpg" alt="M-1 · post 2" loading="lazy"></button><figcaption><span>M-1 · post 2</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 3"><img src="assets/bb/social/s1-post3.jpg" alt="M-1 · post 3" loading="lazy"></button><figcaption><span>M-1 · post 3</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 4"><img src="assets/bb/social/s1-post4.jpg" alt="M-1 · post 4" loading="lazy"></button><figcaption><span>M-1 · post 4</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 5"><img src="assets/bb/social/s1-post5.jpg" alt="M-1 · post 5" loading="lazy"></button><figcaption><span>M-1 · post 5</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · post 6"><img src="assets/bb/social/s1-post6.jpg" alt="M-1 · post 6" loading="lazy"></button><figcaption><span>M-1 · post 6</span></figcaption></figure></div>
+        <h3 style="margin-top:36px">Stories</h3>
+        <div class="gallery gallery--fit" style="--cols:7;--ar:9 / 19.5"><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 1"><img src="assets/bb/social/s1-story1.jpg" alt="M-1 · story 1" loading="lazy"></button><figcaption><span>M-1 · story 1</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 2"><img src="assets/bb/social/s1-story2.jpg" alt="M-1 · story 2" loading="lazy"></button><figcaption><span>M-1 · story 2</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 3"><img src="assets/bb/social/s1-story3.jpg" alt="M-1 · story 3" loading="lazy"></button><figcaption><span>M-1 · story 3</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 4"><img src="assets/bb/social/s1-story4.jpg" alt="M-1 · story 4" loading="lazy"></button><figcaption><span>M-1 · story 4</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 5"><img src="assets/bb/social/s1-story5.jpg" alt="M-1 · story 5" loading="lazy"></button><figcaption><span>M-1 · story 5</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 6"><img src="assets/bb/social/s1-story6.jpg" alt="M-1 · story 6" loading="lazy"></button><figcaption><span>M-1 · story 6</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · story 7"><img src="assets/bb/social/s1-untitled-2.jpg" alt="M-1 · story 7" loading="lazy"></button><figcaption><span>M-1 · story 7</span></figcaption></figure></div>
+        <h3 style="margin-top:36px">Reels</h3>
+        <div class="gallery gallery--uniform" style="--cols:4;"><figure><button class="fig__zoom" type="button" data-cap="M-1 · reel 4 · 38 s" data-video="assets/bb/social/video/m1-reel-4.mp4"><img src="assets/bb/social/video/m1-reel-4.jpg" alt="M-1 · reel 4 · 38 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-1 · reel 4 · 38 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · reel 3 · frame"><img src="assets/bb/social/video/m1-reel3.jpg" alt="M-1 · reel 3 · frame" loading="lazy"></button><figcaption><span>M-1 · reel 3 · frame</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · reel 5 · frame"><img src="assets/bb/social/video/m1-reel-5.jpg" alt="M-1 · reel 5 · frame" loading="lazy"></button><figcaption><span>M-1 · reel 5 · frame</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · reel 1 · frame"><img src="assets/bb/social/video/m1-reel.jpg" alt="M-1 · reel 1 · frame" loading="lazy"></button><figcaption><span>M-1 · reel 1 · frame</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-1 · timeline 1 · frame"><img src="assets/bb/social/video/m1-timeline-1.jpg" alt="M-1 · timeline 1 · frame" loading="lazy"></button><figcaption><span>M-1 · timeline 1 · frame</span></figcaption></figure></div>
+      </div>
+      <div class="block">
+        <span class="label">M-2 · November 2025 · reels</span>
+        <div class="gallery gallery--uniform" style="--cols:4;"><figure><button class="fig__zoom" type="button" data-cap="M-2 · energy · 32 s" data-video="assets/bb/social/video/m2-reel-1-energy.mp4"><img src="assets/bb/social/video/m2-reel-1-energy.jpg" alt="M-2 · energy · 32 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · energy · 32 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-2 · reel 4 · 24 s" data-video="assets/bb/social/video/m2-reel-4.mp4"><img src="assets/bb/social/video/m2-reel-4.jpg" alt="M-2 · reel 4 · 24 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · reel 4 · 24 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-2 · hint · 41 s" data-video="assets/bb/social/video/m2-reel-5-hint.mp4"><img src="assets/bb/social/video/m2-reel-5-hint.jpg" alt="M-2 · hint · 41 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · hint · 41 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-2 · reel 6 · 16 s" data-video="assets/bb/social/video/m2-reel-6.mp4"><img src="assets/bb/social/video/m2-reel-6.jpg" alt="M-2 · reel 6 · 16 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · reel 6 · 16 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-2 · reel 8 · 23 s" data-video="assets/bb/social/video/m2-reel-8.mp4"><img src="assets/bb/social/video/m2-reel-8.jpg" alt="M-2 · reel 8 · 23 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · reel 8 · 23 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-2 · cue · 36 s" data-video="assets/bb/social/video/m2-reel-2-cue.mp4"><img src="assets/bb/social/video/m2-reel-2-cue.jpg" alt="M-2 · cue · 36 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · cue · 36 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-2 · reel 7 · 31 s" data-video="assets/bb/social/video/m2-reel-7.mp4"><img src="assets/bb/social/video/m2-reel-7.jpg" alt="M-2 · reel 7 · 31 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-2 · reel 7 · 31 s</span></figcaption></figure></div>
+      </div>
+      <div class="block">
+        <span class="label">M-3 · June to September 2026 · posts and reels</span>
+        <h3>Posts</h3>
+        <div class="gallery gallery--fit" style="--cols:4;--ar:4 / 5"><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 1"><img src="assets/bb/social/s2-post1.jpg" alt="M-3 · post 1" loading="lazy"></button><figcaption><span>M-3 · post 1</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 2"><img src="assets/bb/social/s2-post2.jpg" alt="M-3 · post 2" loading="lazy"></button><figcaption><span>M-3 · post 2</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 3"><img src="assets/bb/social/s2-post3.jpg" alt="M-3 · post 3" loading="lazy"></button><figcaption><span>M-3 · post 3</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 4"><img src="assets/bb/social/s2-post4.jpg" alt="M-3 · post 4" loading="lazy"></button><figcaption><span>M-3 · post 4</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 5"><img src="assets/bb/social/s2-post5.jpg" alt="M-3 · post 5" loading="lazy"></button><figcaption><span>M-3 · post 5</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 6"><img src="assets/bb/social/s2-post6.jpg" alt="M-3 · post 6" loading="lazy"></button><figcaption><span>M-3 · post 6</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 11"><img src="assets/bb/social/s2-post11.jpg" alt="M-3 · post 11" loading="lazy"></button><figcaption><span>M-3 · post 11</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 22"><img src="assets/bb/social/s2-post22.jpg" alt="M-3 · post 22" loading="lazy"></button><figcaption><span>M-3 · post 22</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 33"><img src="assets/bb/social/s2-post33.jpg" alt="M-3 · post 33" loading="lazy"></button><figcaption><span>M-3 · post 33</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 44"><img src="assets/bb/social/s2-post44.jpg" alt="M-3 · post 44" loading="lazy"></button><figcaption><span>M-3 · post 44</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · post 55"><img src="assets/bb/social/s2-post55.jpg" alt="M-3 · post 55" loading="lazy"></button><figcaption><span>M-3 · post 55</span></figcaption></figure></div>
+        <h3 style="margin-top:36px">Reels</h3>
+        <div class="gallery gallery--uniform" style="--cols:4;"><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-1 · 41 s" data-video="assets/bb/social/video/m3-r-1.mp4"><img src="assets/bb/social/video/m3-r-1.jpg" alt="M-3 · r-1 · 41 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-1 · 41 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-2 · 22 s" data-video="assets/bb/social/video/m3-r-2.mp4"><img src="assets/bb/social/video/m3-r-2.jpg" alt="M-3 · r-2 · 22 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-2 · 22 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-4 · 35 s" data-video="assets/bb/social/video/m3-r-4.mp4"><img src="assets/bb/social/video/m3-r-4.jpg" alt="M-3 · r-4 · 35 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-4 · 35 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-6 · 9 s" data-video="assets/bb/social/video/m3-r-6.mp4"><img src="assets/bb/social/video/m3-r-6.jpg" alt="M-3 · r-6 · 9 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-6 · 9 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-7 · 15 s" data-video="assets/bb/social/video/m3-r-7.mp4"><img src="assets/bb/social/video/m3-r-7.jpg" alt="M-3 · r-7 · 15 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-7 · 15 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-9 · 13 s" data-video="assets/bb/social/video/m3-r-9.mp4"><img src="assets/bb/social/video/m3-r-9.jpg" alt="M-3 · r-9 · 13 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-9 · 13 s</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="M-3 · r-10 · 24 s" data-video="assets/bb/social/video/m3-r-10.mp4"><img src="assets/bb/social/video/m3-r-10.jpg" alt="M-3 · r-10 · 24 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-10 · 24 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-3 · 37 s" data-video="assets/bb/social/video/m3-r-3.mp4"><img src="assets/bb/social/video/m3-r-3.jpg" alt="M-3 · r-3 · 37 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-3 · 37 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-5 · 15 s" data-video="assets/bb/social/video/m3-r-5.mp4"><img src="assets/bb/social/video/m3-r-5.jpg" alt="M-3 · r-5 · 15 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-5 · 15 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-8 · 19 s" data-video="assets/bb/social/video/m3-r-8.mp4"><img src="assets/bb/social/video/m3-r-8.jpg" alt="M-3 · r-8 · 19 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-8 · 19 s</span></figcaption></figure><figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="M-3 · r-11 · 22 s" data-video="assets/bb/social/video/m3-r-11.mp4"><img src="assets/bb/social/video/m3-r-11.jpg" alt="M-3 · r-11 · 22 s" loading="lazy"><span class="fig__play">Play</span></button><figcaption><span>M-3 · r-11 · 22 s</span></figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="graphics">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">03</span>
         <h2>Graphics</h2>
         <p>Feed posts and posters for the “Revive your ritual” campaign. One image, one line, with the type placed where it won’t fight the subject. Open any frame to see it full size.</p>
       </div>
@@ -325,10 +433,63 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
     </div>
   </section>
 
+  <section class="chapter" id="logo">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">04</span>
+        <h2>Logo</h2>
+        <p>A custom wordmark, drawn on a grid rather than typed in a font. Every curve is decided, and the same proportions hold at every size, from a sachet to a shop front.</p>
+      </div>
+      <div class="block">
+        <span class="label">Construction</span>
+        <div class="construct"><img src="assets/bb/logo/construction-grid.jpg" alt="The nutravey wordmark drawn over its construction grid" loading="lazy"></div>
+        <p class="note" style="margin-top:20px">Letter widths, stroke and the counters of n, u, a and e all sit on one grid, so the word reads evenly and holds together when it is small.</p>
+      </div>
+      <div class="block">
+        <span class="label">The four lockups</span>
+        <div class="gallery gallery--bare" style="--cols:4">
+          <figure><button class="fig__zoom" type="button" data-cap="Black on white"><img src="assets/bb/logo/lockup-black-on-white.svg" alt="Black on white" loading="lazy"></button><figcaption><span>Black on white</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Off-white on maroon"><img src="assets/bb/logo/lockup-offwhite-on-maroon.svg" alt="Off-white on maroon" loading="lazy"></button><figcaption><span>Off-white on maroon</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="White on black"><img src="assets/bb/logo/lockup-white-on-black.svg" alt="White on black" loading="lazy"></button><figcaption><span>White on black</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Maroon on off-white"><img src="assets/bb/logo/lockup-maroon-on-offwhite.svg" alt="Maroon on off-white" loading="lazy"></button><figcaption><span>Maroon on off-white</span></figcaption></figure>
+        </div>
+        <div class="cols cols--side" style="margin-top:28px;align-items:center">
+          <div class="favicon"><img src="assets/bb/logo/nutravey-favicon.svg" alt="The n favicon" loading="lazy"></div>
+          <p>The n, cut from the wordmark, is the favicon and app icon: oxblood behind, off-white letter.</p>
+        </div>
+      </div>
+      <div class="block">
+        <span class="label">Brand book, version 1 · July 2025</span>
+        <div class="gallery gallery--fit" style="--cols:3;--ar:16 / 9"><figure><button class="fig__zoom" type="button" data-cap="Logo construction, clear space and colour"><img src="assets/bb/book/page-012.jpg" alt="Logo construction, clear space and colour" loading="lazy"></button><figcaption><span>Logo construction, clear space and colour</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Incorrect usage"><img src="assets/bb/book/page-015.jpg" alt="Incorrect usage" loading="lazy"></button><figcaption><span>Incorrect usage</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Product line identity: HYDRATE by nutravey"><img src="assets/bb/book/page-013.jpg" alt="Product line identity: HYDRATE by nutravey" loading="lazy"></button><figcaption><span>Product line identity: HYDRATE by nutravey</span></figcaption></figure></div>
+      </div>
+      <div class="block">
+        <div class="cols cols--side">
+          <div>
+            <span class="label">Architecture · one master brand, one ritual each</span>
+            <p class="quote" style="margin-top:14px">Each line is named for the ritual it serves, in plain words.</p>
+            <p style="margin-top:14px">New lines take their own colour world inside the same voice and the same pack structure. On the UAE pack the Hydration line carries the HYDRATE by nutravey lockup.</p>
+          </div>
+          <div class="lines">
+            <div class="card"><h4>Hydration</h4><p>Electrolytes and vitamins, one sachet a day.</p><span><span class="chip chip--solid">Current</span></span></div>
+            <div class="card"><h4>Collagen</h4><p>Coming.</p></div>
+            <div class="card"><h4>Protein</h4><p>Coming.</p></div>
+            <div class="card"><h4>Glow</h4><p>Coming.</p></div>
+            <div class="card"><h4>Sleep</h4><p>Coming.</p></div>
+            <div class="card"><h4>Gut</h4><p>Coming.</p></div>
+          </div>
+        </div>
+        <div class="cols cols--side" style="margin-top:36px">
+          <div><span class="label">History <span class="chip">2025</span></span><p style="margin-top:12px">Brand book, July 2025: HYDRATE, then GLOW (a collagen shot) and FOCUS (a nootropic). Kept as a guide to the thinking behind the lines, not as names.</p></div>
+          <div class="gallery " style="--cols:1;"><figure><button class="fig__zoom" type="button" data-cap="Brand architecture logic, 2025"><img src="assets/bb/book/page-009.jpg" alt="Brand architecture logic, 2025" loading="lazy"></button><figcaption><span>Brand architecture logic, 2025</span></figcaption></figure></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="chapter" id="packaging">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">03</span>
+        <span class="label">05</span>
         <h2>Packaging</h2>
         <p>Cartons and sachets for three flavours. The layout stays fixed and only the colour field changes, so the range reads as one family on a shelf and in a feed.</p>
       </div>
@@ -361,74 +522,169 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
         </div>
       </div>
 
+      <div class="block">
+        <span class="label">The box and the sachet</span>
+        <div class="gallery gallery--bare" style="--cols:3">
+          <figure><button class="fig__zoom" type="button" data-cap="Lemon Zest box"><img src="assets/bb/mockups/box-lemon.png" alt="Lemon Zest box" loading="lazy"></button><figcaption><span>Lemon Zest box</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Lychee Lush box"><img src="assets/bb/mockups/box-lychee.png" alt="Lychee Lush box" loading="lazy"></button><figcaption><span>Lychee Lush box</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Strawberry Surge box"><img src="assets/bb/mockups/box-strawberry.png" alt="Strawberry Surge box" loading="lazy"></button><figcaption><span>Strawberry Surge box</span></figcaption></figure>
+        </div>
+        <div class="gallery gallery--bare sachets" style="--cols:3;margin-top:20px">
+          <figure><button class="fig__zoom" type="button" data-cap="Lemon Zest sachet · UAE"><img src="assets/bb/mockups/sachet-lemon.png" alt="Lemon Zest sachet · UAE" loading="lazy"></button><figcaption><span>Lemon Zest sachet · UAE</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Lychee Lush sachet · UAE"><img src="assets/bb/mockups/sachet-lychee.png" alt="Lychee Lush sachet · UAE" loading="lazy"></button><figcaption><span>Lychee Lush sachet · UAE</span></figcaption></figure>
+          <figure><button class="fig__zoom" type="button" data-cap="Strawberry Surge sachet · UAE"><img src="assets/bb/mockups/sachet-strawberry.png" alt="Strawberry Surge sachet · UAE" loading="lazy"></button><figcaption><span>Strawberry Surge sachet · UAE</span></figcaption></figure>
+        </div>
+      </div>
+
       <div class="block" id="packaging-story">
-        <span class="label">How it got here · Jun → Oct 2026</span>
-        <h3>From first mockup to print</h3>
-        <p class="note">Each round is shown as it was, so you can see what changed and why.</p>
+        <span class="label">How it got here · May 2025 → Oct 2026</span>
+        <h3>From first tries to print</h3>
+        <p class="note">Each round is shown as it was. Placeholder copy, wrong claims and typos are left in: they show what each round fixed.</p>
         <ol class="history">
           <li>
-            <span class="history__date">5 Jun 2026</span>
-            <h4>First mockup</h4>
-            <p>“Hydration + Multivitamins” on a 3D carton. The blurred colour front and the oxblood base band are there from day one.</p>
-            <div class="gallery gallery--fit" style="--cols:2;--ar:1">
-              <figure><button class="fig__zoom" type="button" data-cap="First mockup · 5 Jun 2026"><img src="assets/img/evo-01-mockup.jpg" alt="First carton mockup reading Hydration + Multivitamins" loading="lazy"></button><figcaption><span>Hydration + Multivitamins, 5 Jun</span></figcaption></figure>
-              <figure><button class="fig__zoom" type="button" data-cap="A clearer name · 22 Jun 2026"><img src="assets/img/evo-02-electrolytes.jpg" alt="Carton mockup reading Electrolytes" loading="lazy"></button><figcaption><span>Electrolytes, 22 Jun</span></figcaption></figure>
-            </div>
+            <span class="history__date">May 2025</span>
+            <h4>First tries</h4>
+            <p>The name and the box come first. Mango Mirage, Orange Burst, Raspberry, Lime Burst: script “hydrate”, line-wave and diagonal-band studies, a serif HYDRATE. The white band with the nutravey wordmark along the bottom appears here and never leaves.</p>
+            <div class="gallery " style="--cols:3;"><figure><button class="fig__zoom" type="button" data-cap="Mango Mirage, the first try (16 May 2025)"><img src="assets/bb/packaging/history/hist2505a-nutravey-try-11.jpg" alt="Mango Mirage, the first try (16 May 2025)" loading="lazy"></button><figcaption><span>Mango Mirage, the first try (16 May 2025)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Orange Burst, line-wave study (21 May)"><img src="assets/bb/packaging/history/hist2505a-nutravey-try-2.jpg" alt="Orange Burst, line-wave study (21 May)" loading="lazy"></button><figcaption><span>Orange Burst, line-wave study (21 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Raspberry, diagonal colour bands (21 May)"><img src="assets/bb/packaging/history/hist2505a-nutravey-idea-6.jpg" alt="Raspberry, diagonal colour bands (21 May)" loading="lazy"></button><figcaption><span>Raspberry, diagonal colour bands (21 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lime Burst, stripe study (21 May)"><img src="assets/bb/packaging/history/hist2505a-nutravey-idea-5.jpg" alt="Lime Burst, stripe study (21 May)" loading="lazy"></button><figcaption><span>Lime Burst, stripe study (21 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="HYDRATE, serif with the wordmark band (21 May)"><img src="assets/bb/packaging/history/hist2505a-nutravey-idea-8.jpg" alt="HYDRATE, serif with the wordmark band (21 May)" loading="lazy"></button><figcaption><span>HYDRATE, serif with the wordmark band (21 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="First box mock-up (18 May)"><img src="assets/bb/packaging/history/hist2505a-nutravey-mock-2.jpg" alt="First box mock-up (18 May)" loading="lazy"></button><figcaption><span>First box mock-up (18 May)</span></figcaption></figure></div>
           </li>
           <li>
-            <span class="history__date">22 Jun 2026</span>
-            <h4>A clearer name</h4>
-            <p>The front now says what it is: “Electrolytes”, under “Your ultimate hydration ritual”. This became the UAE pack.</p>
+            <span class="history__date">Late May 2025</span>
+            <h4>The lemon carton and the stick sachet</h4>
+            <p>One flavour worked through end to end: carton dieline, stick sachet, lemon slices on yellow, a mono headline. The stick sachet in a box becomes the format.</p>
+            <div class="gallery " style="--cols:2;"><figure><button class="fig__zoom" type="button" data-cap="HYDRATE Lemon box and stick sachet (28 May)"><img src="assets/bb/packaging/history/hist2505b-nutravey-preveiw---3.jpg" alt="HYDRATE Lemon box and stick sachet (28 May)" loading="lazy"></button><figcaption><span>HYDRATE Lemon box and stick sachet (28 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="RUN READY? It’s time for nutravey (29 May)"><img src="assets/bb/packaging/history/hist2505b-nutravey-run.jpg" alt="RUN READY? It’s time for nutravey (29 May)" loading="lazy"></button><figcaption><span>RUN READY? It’s time for nutravey (29 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Sachet design sheet (30 May)"><img src="assets/bb/packaging/history/hist2505b-nutravey-sachet.jpg" alt="Sachet design sheet (30 May)" loading="lazy"></button><figcaption><span>Sachet design sheet (30 May)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lemon carton dieline (24 May)"><img src="assets/bb/packaging/history/hist2505b-nutravey-packaging-1.jpg" alt="Lemon carton dieline (24 May)" loading="lazy"></button><figcaption><span>Lemon carton dieline (24 May)</span></figcaption></figure></div>
           </li>
           <li>
-            <span class="history__date">25 Jul 2026</span>
-            <h4>Flat dieline for print</h4>
-            <p>The 8 × 6.5 × 12 cm carton and the 7 × 12 cm sachet laid out flat: folds, glue flaps, supplement facts, directions and barcode.</p>
-            <div class="gallery gallery--contain" style="--cols:1"><figure><button class="fig__zoom" type="button" data-cap="Flat dieline · 25 Jul 2026"><img src="assets/img/evo-03-dieline.jpg" alt="Flat carton and sachet dieline for Lemon Zest" loading="lazy"></button></figure></div>
+            <span class="history__date">June 2025</span>
+            <h4>HYDRATE: Citrus Burst, Berry Burst, Lychee Lush</h4>
+            <p>The first complete system across three flavours. Fruit line-art with a halftone fade, an element-tile grid beside the nutrition panel, “Revive Your Ritual”. Still full of placeholders.</p>
+            <div class="gallery " style="--cols:3;"><figure><button class="fig__zoom" type="button" data-cap="HYDRATE Citrus Burst (9 Jun)"><img src="assets/bb/packaging/history/hist2506-lemon-veiw1.jpg" alt="HYDRATE Citrus Burst (9 Jun)" loading="lazy"></button><figcaption><span>HYDRATE Citrus Burst (9 Jun)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="HYDRATE Berry Burst (9 Jun)"><img src="assets/bb/packaging/history/hist2506-berry-veiw1.jpg" alt="HYDRATE Berry Burst (9 Jun)" loading="lazy"></button><figcaption><span>HYDRATE Berry Burst (9 Jun)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="HYDRATE Lychee Lush (23 Jun)"><img src="assets/bb/packaging/history/hist2506-lychee-veiw-1.jpg" alt="HYDRATE Lychee Lush (23 Jun)" loading="lazy"></button><figcaption><span>HYDRATE Lychee Lush (23 Jun)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Citrus Burst carton dieline (9 Jun)"><img src="assets/bb/packaging/history/hist2506-lemon-lemon-nutravey.jpg" alt="Citrus Burst carton dieline (9 Jun)" loading="lazy"></button><figcaption><span>Citrus Burst carton dieline (9 Jun)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Citrus Burst sachet sheet (9 Jun)"><img src="assets/bb/packaging/history/hist2506-lemon-sachet.jpg" alt="Citrus Burst sachet sheet (9 Jun)" loading="lazy"></button><figcaption><span>Citrus Burst sachet sheet (9 Jun)</span></figcaption></figure></div>
           </li>
           <li>
-            <span class="history__date">2–3 Aug 2026</span>
-            <h4>Flavour fields and naming routes</h4>
-            <p>Each flavour’s colour field drawn as its own artwork, so one layout serves all three. Then five front panels side by side on the same carton, from “Your Daily Hydration Ritual” to a one-word “CORE”. Only the name block changes, so the routes are judged on the name alone.</p>
-            <div class="gallery" style="--cols:6">
-              <figure class="fig--wide"><button class="fig__zoom" type="button" data-cap="Flavour fields · 2 Aug 2026"><img src="assets/img/evo-04-fields.jpg" alt="Three flavour colour fields" loading="lazy"></button><figcaption><span>Flavour fields</span></figcaption></figure>
-              <figure><button class="fig__zoom" type="button" data-cap="Route A · Your Daily Hydration Ritual"><img src="assets/img/evo-idea-1.jpg" alt="Naming route A" loading="lazy"></button><figcaption><span>A · Daily ritual</span></figcaption></figure>
-              <figure><button class="fig__zoom" type="button" data-cap="Route B · Everyday Hydration"><img src="assets/img/evo-idea-2.jpg" alt="Naming route B" loading="lazy"></button><figcaption><span>B · Everyday</span></figcaption></figure>
-              <figure><button class="fig__zoom" type="button" data-cap="Route C · Hydration Drink Mix"><img src="assets/img/evo-idea-4.jpg" alt="Naming route C" loading="lazy"></button><figcaption><span>C · Drink mix</span></figcaption></figure>
-              <figure><button class="fig__zoom" type="button" data-cap="Route D · CORE Daily Hydration"><img src="assets/img/evo-idea-5.jpg" alt="Naming route D" loading="lazy"></button><figcaption><span>D · Core daily</span></figcaption></figure>
-            </div>
+            <span class="history__date">July 2025</span>
+            <h4>Strip it back</h4>
+            <p>The fruit art goes. Real nutrition facts, twelve element tiles, an Ideal For panel and HYDRATE by nutravey on the lid. The final design locks the template, with a first bottle beside it.</p>
+            <div class="gallery " style="--cols:3;"><figure><button class="fig__zoom" type="button" data-cap="Cellular Hydration Mix, Berry Burst (4 Jul)"><img src="assets/bb/packaging/history/hist2507-veiw-222-veiw-1.jpg" alt="Cellular Hydration Mix, Berry Burst (4 Jul)" loading="lazy"></button><figcaption><span>Cellular Hydration Mix, Berry Burst (4 Jul)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Final design: Berry, Citrus, Lychee (7 Jul)"><img src="assets/bb/packaging/history/hist2507-nutravey-final-design-all-together.jpg" alt="Final design: Berry, Citrus, Lychee (7 Jul)" loading="lazy"></button><figcaption><span>Final design: Berry, Citrus, Lychee (7 Jul)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Bottle and box, Lemon (18 Jul)"><img src="assets/bb/packaging/history/hist2507-nutravey-final-design-bottle-and-box.jpg" alt="Bottle and box, Lemon (18 Jul)" loading="lazy"></button><figcaption><span>Bottle and box, Lemon (18 Jul)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lychee Lush sachet (16 Jul)"><img src="assets/bb/packaging/history/hist2507-lychee-lychee-sachet.jpg" alt="Lychee Lush sachet (16 Jul)" loading="lazy"></button><figcaption><span>Lychee Lush sachet (16 Jul)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Cellular Hydration Mix dieline (4 Jul)"><img src="assets/bb/packaging/history/hist2507-nutravey-final-versions-new-design.jpg" alt="Cellular Hydration Mix dieline (4 Jul)" loading="lazy"></button><figcaption><span>Cellular Hydration Mix dieline (4 Jul)</span></figcaption></figure></div>
           </li>
           <li>
-            <span class="history__date">10 Aug 2026</span>
-            <h4>Regulator review</h4>
-            <p>Updated after a review by Nepal’s food regulator (DFTQC). The front now reads “Hydration · Minerals + Multivitamins”.</p>
-            <div class="gallery gallery--contain" style="--cols:1"><figure><button class="fig__zoom" type="button" data-cap="After regulator review · 10 Aug 2026"><img src="assets/img/evo-06-review.jpg" alt="Lemon Zest dieline updated after regulator review" loading="lazy"></button></figure></div>
+            <span class="history__date">Nov 2025</span>
+            <h4>nutravey hydrate</h4>
+            <p>The template rebuilt as print files, first in Photoshop, then in Illustrator: ELECTROLYTES + VITAMINS POWDER, YOUR ULTIMATE HYDRATION RITUAL, a large wordmark wrapping the base. Berry is still in the line.</p>
+            <div class="gallery " style="--cols:3;"><figure><button class="fig__zoom" type="button" data-cap="Lemon colourway, still labelled Berry Burst mid-edit (13 Nov)"><img src="assets/bb/packaging/history/hist2511-lemon-view-1.jpg" alt="Lemon colourway, still labelled Berry Burst mid-edit (13 Nov)" loading="lazy"></button><figcaption><span>Lemon colourway, still labelled Berry Burst mid-edit (13 Nov)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="nutravey hydrate, Lychee (13 Nov)"><img src="assets/bb/packaging/history/hist2511-lychee-view-1.jpg" alt="nutravey hydrate, Lychee (13 Nov)" loading="lazy"></button><figcaption><span>nutravey hydrate, Lychee (13 Nov)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="nutravey hydrate, Berry (13 Nov)"><img src="assets/bb/packaging/history/hist2511-berry-view-1.jpg" alt="nutravey hydrate, Berry (13 Nov)" loading="lazy"></button><figcaption><span>nutravey hydrate, Berry (13 Nov)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lemon, instructions and benefits side (13 Nov)"><img src="assets/bb/packaging/history/hist2511-lemon-view-2.jpg" alt="Lemon, instructions and benefits side (13 Nov)" loading="lazy"></button><figcaption><span>Lemon, instructions and benefits side (13 Nov)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lemon dieline, rebuilt in Illustrator (22 Nov)"><img src="assets/bb/packaging/history/hist2511-lemon-nutravey-hydrate-lemon-packaging-illustrator.jpg" alt="Lemon dieline, rebuilt in Illustrator (22 Nov)" loading="lazy"></button><figcaption><span>Lemon dieline, rebuilt in Illustrator (22 Nov)</span></figcaption></figure></div>
           </li>
           <li>
-            <span class="history__date">22 Oct 2026</span>
+            <span class="history__date">Mar 2026</span>
+            <h4>Strawberry Surge replaces Berry</h4>
+            <p>The line becomes Lemon Zest, Lychee Lush and Strawberry Surge. Lychee moves to a soft greige, strawberry takes the crimson, and the back lists the real ingredients.</p>
+            <div class="gallery " style="--cols:4;"><figure><button class="fig__zoom" type="button" data-cap="Lemon Zest (16 Mar 2026)"><img src="assets/bb/packaging/history/hist2603-lemon-view-1.jpg" alt="Lemon Zest (16 Mar 2026)" loading="lazy"></button><figcaption><span>Lemon Zest (16 Mar 2026)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lychee Lush (16 Mar)"><img src="assets/bb/packaging/history/hist2603-lychee-view-1.jpg" alt="Lychee Lush (16 Mar)" loading="lazy"></button><figcaption><span>Lychee Lush (16 Mar)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Strawberry Surge, back (16 Mar)"><img src="assets/bb/packaging/history/hist2603-strawberry-view-2.jpg" alt="Strawberry Surge, back (16 Mar)" loading="lazy"></button><figcaption><span>Strawberry Surge, back (16 Mar)</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Lemon Zest stick sachet (16 Mar)"><img src="assets/bb/packaging/history/hist2603-lemon-view-3.jpg" alt="Lemon Zest stick sachet (16 Mar)" loading="lazy"></button><figcaption><span>Lemon Zest stick sachet (16 Mar)</span></figcaption></figure></div>
+          </li>
+          <li>
+            <span class="history__date">May 2026</span>
+            <h4>Bold or gradient</h4>
+            <p>Two directions drawn on the same dielines: a painterly gradient, and a bold minimal pack with a flat colour block. The bold pack read cleaner but could pass for skincare; the gradient stood out but seemed hard to carry across future lines. The two were merged, with the gradient as the brand’s own device.</p>
+          </li>
+          <li>
+            <span class="history__date">May – Jul 2026</span>
+            <h4>One pack, three markets</h4>
+            <p>The merged design meets the regulators: oxblood base, gradient field, and a different formula and front line per market. The Dubai pack goes to print on 7 July 2026.</p>
+          </li>
+          <li>
+            <span class="history__date">Oct 2026</span>
             <h4>Printed and photographed</h4>
             <p>The printed sachets photographed and cut out in Photoshop. These replaced the 3D mockups across the website.</p>
             <div class="gallery" style="--cols:2"><figure class="fig--wide"><div class="fig__zoom" style="cursor:default"><div class="trio"><img src="assets/img/sachet-strawberry.png" alt="Strawberry sachet" loading="lazy"><img src="assets/img/sachet-lychee.png" alt="Lychee sachet" loading="lazy"><img src="assets/img/sachet-lemon.png" alt="Lemon sachet" loading="lazy"></div></div></figure></div>
           </li>
-          <li>
-            <span class="history__date">24–29 Oct 2026</span>
-            <h4>Thailand edition</h4>
-            <p>“Electrolyte Balance + Multivitamins” with a Thai-format nutrition panel. Three dated rounds of text fixes: 24, 26 and 29 Oct.</p>
-            <div class="gallery gallery--contain" style="--cols:1"><figure><button class="fig__zoom" type="button" data-cap="Thailand edition · 29 Oct 2026"><img src="assets/img/evo-07-thai-strawberry.jpg" alt="Strawberry Surge dieline, Thailand edition" loading="lazy"></button></figure></div>
-          </li>
         </ol>
         <div class="cols cols--2">
-          <div class="card"><span class="label">Stayed</span><p>Colour-field front, oxblood base band, the wordmark, “Revive your ritual”.</p></div>
-          <div class="card"><span class="label">Changed</span><p>The product name and tagline, route by route, and the panels and wording each market (UAE, Nepal, Thailand) needed.</p></div>
+          <div class="card"><span class="label">Stayed</span><p>The wordmark band along the bottom, from the very first try. Then the oxblood base, the colour-field front and “Revive your ritual”.</p></div>
+          <div class="card"><span class="label">Changed</span><p>Names, flavours, the fruit art, every claim and number, and the panels each market needed, until the pack said only what is true.</p></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="website">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">06</span>
+        <h2>Website</h2>
+        <p>nutravey.com, designed and built on Shopify with custom sections, in the same system as the pack: oxblood and cream, LEMONMILK headlines, mono labels and the flavour colours.</p>
+      </div>
+      <div class="block">
+        <span class="label">Desktop</span>
+        <div class="gallery " style="--cols:2;"><figure><button class="fig__zoom" type="button" data-cap="Home · hero and buy box"><img src="assets/bb/web/home-hero-d.jpg" alt="Home · hero and buy box" loading="lazy"></button><figcaption><span>Home · hero and buy box</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Home · find your flavour"><img src="assets/bb/web/home-flavours-d.jpg" alt="Home · find your flavour" loading="lazy"></button><figcaption><span>Home · find your flavour</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Home · a little fruit flavour"><img src="assets/bb/web/home-fruit-d.jpg" alt="Home · a little fruit flavour" loading="lazy"></button><figcaption><span>Home · a little fruit flavour</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Home · monthly delivery"><img src="assets/bb/web/home-monthly-d.jpg" alt="Home · monthly delivery" loading="lazy"></button><figcaption><span>Home · monthly delivery</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Our Ritual"><img src="assets/bb/web/ritual-d.jpg" alt="Our Ritual" loading="lazy"></button><figcaption><span>Our Ritual</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Our Ritual · move, pause, rewind"><img src="assets/bb/web/ritual-move-d.jpg" alt="Our Ritual · move, pause, rewind" loading="lazy"></button><figcaption><span>Our Ritual · move, pause, rewind</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Standards"><img src="assets/bb/web/standards-d.jpg" alt="Standards" loading="lazy"></button><figcaption><span>Standards</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Standards · the formula"><img src="assets/bb/web/standards-formula-d.jpg" alt="Standards · the formula" loading="lazy"></button><figcaption><span>Standards · the formula</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Community"><img src="assets/bb/web/community-d.jpg" alt="Community" loading="lazy"></button><figcaption><span>Community</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Contact"><img src="assets/bb/web/contact-d.jpg" alt="Contact" loading="lazy"></button><figcaption><span>Contact</span></figcaption></figure></div>
+      </div>
+      <div class="block">
+        <span class="label">Phone</span>
+        <div class="gallery gallery--fit" style="--cols:5;--ar:390 / 844"><figure><button class="fig__zoom" type="button" data-cap="Home"><img src="assets/bb/web/home-m.jpg" alt="Home" loading="lazy"></button><figcaption><span>Home</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Our Ritual"><img src="assets/bb/web/ritual-m.jpg" alt="Our Ritual" loading="lazy"></button><figcaption><span>Our Ritual</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Standards"><img src="assets/bb/web/standards-m.jpg" alt="Standards" loading="lazy"></button><figcaption><span>Standards</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Community"><img src="assets/bb/web/community-m.jpg" alt="Community" loading="lazy"></button><figcaption><span>Community</span></figcaption></figure><figure><button class="fig__zoom" type="button" data-cap="Contact"><img src="assets/bb/web/contact-m.jpg" alt="Contact" loading="lazy"></button><figcaption><span>Contact</span></figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="motion">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">07</span>
+        <h2>Motion</h2>
+        <p>One entrance language for the whole site: things glide up and settle. Everything else holds still unless a hand is on it. These are live, on this page.</p>
+      </div>
+      <div class="block">
+        <div class="cols cols--side">
+          <div class="demo entrance" id="entrance">
+            <span class="label rise">Hydration ritual</span>
+            <p class="rise rise--blur">Your daily wellness ritual.</p>
+            <span class="rise">One tear, one glass, every day. Thirty sachets, a month in one box.</span>
+            <span class="rise"><span class="pill" aria-hidden="true">Embody your ritual</span></span>
+            <button class="pill replay" type="button" id="replay">Replay</button>
+          </div>
+          <dl class="qc">
+            <div><dt>Travel</dt><dd>From 40px below, up to rest. Opacity 0 to 1.</dd></div>
+            <div><dt>Duration</dt><dd>1 s, on cubic-bezier(0.16, 1, 0.3, 1): quick to leave, slow to settle.</dd></div>
+            <div><dt>Stagger</dt><dd>Each part follows the last by 90 ms.</dd></div>
+            <div><dt>Headlines</dt><dd>Arrive through an 8px blur that clears as they land.</dd></div>
+            <div><dt>Trigger</dt><dd>Once, as the block comes into view. It never replays on the way back up.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="block">
+        <span class="label">Three curves, nothing else</span>
+        <div class="cols cols--3">
+          <div class="card curve" style="--ease:cubic-bezier(0.16, 1, 0.3, 1);--t:1s"><svg viewBox="-4 -4 108 108" aria-hidden="true"><path class="axis" d="M0,0V100H100"/><path class="lin" d="M0,100L100,0"/><path class="c" d="M0,100 C16,0 30,0 100,0"/></svg><div class="track"><i></i></div><h4>Entrance</h4><span class="source">cubic-bezier(0.16, 1, 0.3, 1) · 1 s</span><p>Every appear.</p></div>
+          <div class="card curve" style="--ease:cubic-bezier(0.22, 1, 0.36, 1);--t:.5s"><svg viewBox="-4 -4 108 108" aria-hidden="true"><path class="axis" d="M0,0V100H100"/><path class="lin" d="M0,100L100,0"/><path class="c" d="M0,100 C22,0 36,0 100,0"/></svg><div class="track"><i></i></div><h4>Interface</h4><span class="source">cubic-bezier(0.22, 1, 0.36, 1) · 300–700 ms</span><p>Hovers, buttons, the header, drawers, carets.</p></div>
+          <div class="card curve" style="--ease:cubic-bezier(0.65, 0, 0.35, 1);--t:.95s"><svg viewBox="-4 -4 108 108" aria-hidden="true"><path class="axis" d="M0,0V100H100"/><path class="lin" d="M0,100L100,0"/><path class="c" d="M0,100 C65,100 35,0 100,0"/></svg><div class="track"><i></i></div><h4>Artifact</h4><span class="source">cubic-bezier(0.65, 0, 0.35, 1) · 950 ms</span><p>The water opening and closing.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <span class="label">Under the hand · try these</span>
+        <div class="cols cols--3">
+          <div class="stack"><div class="lift"><div class="lift__img"><img src="assets/bb/mockups/box-lemon.png" alt="Lemon Zest box" loading="lazy"></div><span class="label">Lemon Zest · 30 sachets</span></div><p>The product card lifts 8px with the one allowed shadow, in 600 ms; the image inside scales 1.04 in 700 ms.</p></div>
+          <div class="stack"><div class="tilt" id="tilt"><div class="tilt__panel"><span class="label">Supplement facts</span><b>Na · K · Mg</b><span>30 servings · 6 g</span><i class="foil"></i></div></div><p>The panel tilts toward the pointer, up to 10° one way and 12° the other, following in 160 ms and settling back in 900 ms. A foil sheen slides with it.</p></div>
+          <div class="stack"><div class="litgrid" id="litgrid"><div class="litgrid__glow"><i></i></div><span class="label">Move across</span></div><p>The grid lights. Under the pointer its lines take a holographic gradient inside a 300px circle that grows in 120 ms and fades over 700 ms.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="cols cols--side">
+          <div class="reveal" id="reveal" role="button" tabindex="0" aria-label="Tap to open or close the water"><span class="label">The grid behind</span><div class="reveal__water" style="background-image:url(assets/bb/water.jpg)"></div><span class="label reveal__hint">Tap anywhere</span></div>
+          <div><span class="label">The water</span><p style="margin-top:12px">On the site, water opens across the whole screen from the button, then closes down to the card in 950 ms on the artifact curve, revealing the grid behind it. A circle from the point of touch is how every artifact opens.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="print">
+    <div class="wrap">
+      <div class="chapter__head">
+        <span class="label">08</span>
+        <h2>Print</h2>
+        <p>Thank-you and invite cards that go in every box, front and back.</p>
+      </div>
+      <div class="gallery " style="--cols:1;"><figure><button class="fig__zoom" type="button" data-cap="Thank-you and invite cards, front and back"><img src="assets/bb/print/cards-preview.jpg" alt="Thank-you and invite cards, front and back" loading="lazy"></button><figcaption><span>Thank-you and invite cards, front and back</span></figcaption></figure></div>
     </div>
   </section>
 
   <section class="chapter" id="process">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">04</span>
+        <span class="label">09</span>
         <h2>Process</h2>
         <p>I plan a reel before I shoot it: a timed storyboard, a fixed shot list, then a set of checks before anything goes out. One shoot then feeds reels, covers, the website and ads.</p>
       </div>
@@ -499,7 +755,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <section class="chapter" id="case">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">05</span>
+        <span class="label">10</span>
         <h2>A brand I built from zero</h2>
         <p>Nutravey is an electrolyte drink mix sold in the UAE. I did the work of a small agency myself: identity, packaging, the store, the content and the ads. This is the experience I’d bring to campus.</p>
       </div>
@@ -573,7 +829,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <section class="chapter" id="range">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">06</span>
+        <span class="label">11</span>
         <h2>The job, and then some</h2>
         <p>The left column is the role you’re hiring for. The right column is what comes with it, without hiring anyone else.</p>
       </div>
@@ -599,7 +855,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <section class="chapter" id="first-month">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">07</span>
+        <span class="label">12</span>
         <h2>What I’d do first</h2>
         <p>A starting plan. I’d adjust it after the first week of listening to the team.</p>
       </div>
@@ -614,7 +870,7 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   <section class="chapter" id="contact">
     <div class="wrap">
       <div class="chapter__head">
-        <span class="label">08</span>
+        <span class="label">13</span>
         <h2>Let’s make the next one</h2>
       </div>
       <div class="cols cols--4 cols--keep2">
@@ -631,9 +887,11 @@ dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-si
   </footer>
 </main>
 
-<dialog id="lightbox" aria-label="Full size image">
+<dialog id="lightbox" aria-label="Full size view">
   <button type="button" id="lbClose">Close</button>
+  <button type="button" class="lb__sound" id="lbSound" hidden>Sound on</button>
   <img id="lbImg" alt="">
+  <video id="lbVid" muted loop playsinline hidden></video>
   <p id="lbCap"></p>
 </dialog>
 
@@ -683,12 +941,41 @@ if (!reduce && "IntersectionObserver" in window) {
 const zt = document.getElementById("zoneToggle"), reels = document.getElementById("reels");
 zt.addEventListener("click", () => { const on = zt.getAttribute("aria-pressed") !== "true"; zt.setAttribute("aria-pressed", String(on)); reels.classList.toggle("show-zones", on); });
 
-// Lightbox for every zoomable figure
-const dlg = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+// Lightbox for images and reels
+const dlg = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbVid = document.getElementById("lbVid"), lbCap = document.getElementById("lbCap"), lbSound = document.getElementById("lbSound");
 document.querySelectorAll("button.fig__zoom").forEach(b => b.addEventListener("click", () => {
-  const img = b.querySelector("img"); lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = b.dataset.cap || "";
+  const img = b.querySelector("img"), v = b.dataset.video;
+  lbCap.textContent = b.dataset.cap || "";
+  if (v) { lbImg.hidden = true; lbVid.hidden = false; lbSound.hidden = false; lbVid.muted = true; lbSound.textContent = "Sound on"; lbVid.poster = img.src; lbVid.src = v; lbVid.play().catch(() => {}); }
+  else { lbVid.hidden = true; lbSound.hidden = true; lbVid.removeAttribute("src"); lbImg.hidden = false; lbImg.src = img.src; lbImg.alt = img.alt; }
   if (dlg.showModal) dlg.showModal();
 }));
-document.getElementById("lbClose").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+lbVid.addEventListener("click", () => { lbVid.paused ? lbVid.play().catch(() => {}) : lbVid.pause(); });
+lbSound.addEventListener("click", () => { lbVid.muted = !lbVid.muted; lbSound.textContent = lbVid.muted ? "Sound on" : "Sound off"; });
+const closeLb = () => { lbVid.pause(); dlg.close(); };
+document.getElementById("lbClose").addEventListener("click", closeLb);
+dlg.addEventListener("click", e => { if (e.target === dlg) closeLb(); });
+dlg.addEventListener("close", () => lbVid.pause());
+
+// Motion: entrance plays once in view; Replay restarts it
+const ent = document.getElementById("entrance");
+const playEnt = () => { ent.classList.remove("play"); void ent.offsetWidth; ent.classList.add("play"); };
+if ("IntersectionObserver" in window && !reduce) { const eo = new IntersectionObserver(es => { if (es[0].isIntersecting) { playEnt(); eo.disconnect(); } }, { threshold: .5 }); eo.observe(ent); } else ent.classList.add("play");
+document.getElementById("replay").addEventListener("click", playEnt);
+
+// Motion: tilt panel
+const tilt = document.getElementById("tilt"), panel = tilt.querySelector(".tilt__panel");
+tilt.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.classList.add("on"); panel.style.setProperty("--ry", (x * 24).toFixed(1) + "deg"); panel.style.setProperty("--rx", (-y * 20).toFixed(1) + "deg"); panel.style.setProperty("--fx", (x * 60) + "%"); });
+tilt.addEventListener("pointerleave", () => { tilt.classList.remove("on"); panel.style.setProperty("--rx", "0deg"); panel.style.setProperty("--ry", "0deg"); });
+
+// Motion: lit grid
+const lg = document.getElementById("litgrid");
+lg.addEventListener("pointermove", e => { const r = lg.getBoundingClientRect(); lg.style.setProperty("--x", (e.clientX - r.left) + "px"); lg.style.setProperty("--y", (e.clientY - r.top) + "px"); lg.classList.add("on"); });
+lg.addEventListener("pointerleave", () => lg.classList.remove("on"));
+
+// Motion: water reveal from the point of touch
+const rv = document.getElementById("reveal");
+const toggleWater = (x, y) => { const r = rv.getBoundingClientRect(); rv.style.setProperty("--x", (x - r.left) + "px"); rv.style.setProperty("--y", (y - r.top) + "px"); rv.classList.toggle("closed"); };
+rv.addEventListener("click", e => toggleWater(e.clientX, e.clientY));
+rv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = rv.getBoundingClientRect(); toggleWater(r.left + r.width / 2, r.top + r.height / 2); } });
 </script>
