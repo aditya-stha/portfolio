@@ -174,6 +174,34 @@ section { padding-block: clamp(56px, 8vw, 104px) 0; }
 .packspec .n { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 40px); font-variation-settings: "wdth" 118; line-height: 1; font-variant-numeric: tabular-nums; }
 .packspec p { font-size: 14px; color: var(--muted); margin-top: 6px; }
 
+/* packaging evolution */
+.evo { margin-top: 64px; display: grid; gap: 20px; }
+.evogrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ev { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.ev.w2 { grid-column: span 2; }
+.ev.w3 { grid-column: span 3; }
+.ev .pic { background: #F4F1EC; aspect-ratio: var(--ar, 4 / 3); max-width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ev .pic img { width: 100%; height: 100%; object-fit: contain; }
+.ev .pic.cover img { object-fit: cover; }
+.ev .cap { padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; }
+.ev .when { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ev .when b { color: var(--mag); font-weight: 500; }
+.ev h4 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 700; font-variation-settings: "wdth" 110; line-height: 1.2; }
+.ev p { font-size: 14.5px; color: var(--muted); }
+.routes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 12px; background: #F4F1EC; }
+.routes figure { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.routes img { width: 100%; border-radius: 3px; }
+.routes figcaption { font-family: var(--mono); font-size: 10px; color: #5F5D66; letter-spacing: .04em; text-transform: uppercase; }
+.trio { display: flex; justify-content: center; align-items: center; gap: 6%; height: 100%; width: 100%; background: var(--nv-sand); }
+.trio img { height: 86%; width: auto !important; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(61,19,34,.28)); }
+.trio img:nth-child(1) { transform: rotate(-7deg); }
+.trio img:nth-child(3) { transform: rotate(7deg); }
+.ev.sum { background: transparent; border-style: dashed; }
+.ev.sum .cap { padding: 18px; gap: 10px; }
+.ev.sum ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+.ev.sum li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+.ev.sum li span:first-child { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mag); padding-top: 3px; }
+
 /* process */
 .sub { display: grid; gap: 16px; margin-top: 44px; }
 .sechead + .sub { margin-top: 0; }
@@ -291,6 +319,16 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
   .packspec > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .hero h1 { font-size: clamp(44px, 12vw, 96px); }
   .plan { grid-template-columns: minmax(0, 1fr); }
+  .evogrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev.w3 { grid-column: span 2; }
+  .ev.f { grid-column: span 2; }
+  .ev.f .pic { aspect-ratio: 16 / 7; }
+}
+@media (max-width: 640px) {
+  .evogrid { grid-template-columns: minmax(0, 1fr); }
+  .ev.w2, .ev.w3, .ev.f { grid-column: auto; }
+  .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ev.sum li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
@@ -459,6 +497,61 @@ dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-fa
         <div><div class="n">6 g</div><p>per sachet</p></div>
         <div><div class="n">360–480</div><p>ml of cold water per serve</p></div>
         <div><div class="n">#3D1322</div><p>oxblood base that ties the range together</p></div>
+      </div>
+
+      <div class="evo" id="packaging-story">
+        <div class="subhead"><span class="label">Packaging · <b>How it got here</b> · Jun → Oct 2026</span><h3>From first mockup to print, in eight steps</h3></div>
+        <div class="evogrid">
+          <article class="ev">
+            <div class="pic cover" style="--ar:1"><img src="assets/img/evo-01-mockup.jpg" alt="First carton mockup reading Hydration + Multivitamins, Lemon Zest" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>01</b> · 5 Jun</span><h4>First mockup</h4><p>“Hydration + Multivitamins” on a 3D carton. The blurred colour front and the oxblood base band are there from day one.</p></div>
+          </article>
+          <article class="ev">
+            <div class="pic cover" style="--ar:1"><img src="assets/img/evo-02-electrolytes.jpg" alt="Carton mockup reading Your ultimate hydration ritual, Electrolytes" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>02</b> · 22 Jun</span><h4>A clearer name</h4><p>The front now says what it is: “Electrolytes”, under “Your ultimate hydration ritual”. This became the UAE pack.</p></div>
+          </article>
+          <article class="ev w2">
+            <div class="pic" style="--ar:4769 / 3370"><img src="assets/img/evo-03-dieline.jpg" alt="Flat carton and sachet dieline for Lemon Zest" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>03</b> · 25 Jul</span><h4>Flat dieline for print</h4><p>The 8 × 6.5 × 12 cm carton and the 7 × 12 cm sachet laid out flat: folds, glue flaps, supplement facts, directions and barcode.</p></div>
+          </article>
+          <article class="ev f">
+            <div class="pic cover" style="--ar:1"><img src="assets/img/evo-04-fields.jpg" alt="Three flavour colour fields: lemon, strawberry, lychee" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>04</b> · 2 Aug</span><h4>Flavour fields</h4><p>Each flavour’s colour field drawn as its own artwork, so one layout serves all three.</p></div>
+          </article>
+          <article class="ev w3">
+            <div class="routes">
+              <figure><img src="assets/img/evo-idea-1.jpg" alt="" loading="lazy"><figcaption>A · Daily ritual</figcaption></figure>
+              <figure><img src="assets/img/evo-idea-2.jpg" alt="" loading="lazy"><figcaption>B · Everyday</figcaption></figure>
+              <figure><img src="assets/img/evo-idea-4.jpg" alt="" loading="lazy"><figcaption>C · Drink mix</figcaption></figure>
+              <figure><img src="assets/img/evo-idea-5.jpg" alt="" loading="lazy"><figcaption>D · Core daily</figcaption></figure>
+              <figure><img src="assets/img/evo-idea-6.jpg" alt="" loading="lazy"><figcaption>E · Core</figcaption></figure>
+            </div>
+            <div class="cap"><span class="when"><b>05</b> · 3 Aug</span><h4>Naming routes, side by side</h4><p>Five front panels on the same carton, from “Your Daily Hydration Ritual” to a one-word “CORE”. Only the name block changes, so the routes are compared on the name alone.</p></div>
+          </article>
+          <article class="ev w2">
+            <div class="pic" style="--ar:4769 / 3370"><img src="assets/img/evo-06-review.jpg" alt="Lemon Zest dieline updated after regulator review" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>06</b> · 10 Aug</span><h4>Regulator review</h4><p>Updated after a review by Nepal’s food regulator (DFTQC). The front now reads “Hydration · Minerals + Multivitamins”.</p></div>
+          </article>
+          <article class="ev w2">
+            <div class="pic" style="--ar:4769 / 3370"><img src="assets/img/evo-07-thai-strawberry.jpg" alt="Strawberry Surge dieline, Thailand edition, Electrolyte Balance" loading="lazy"></div>
+            <div class="cap"><span class="when"><b>07</b> · 24–29 Oct</span><h4>Thailand edition</h4><p>“Electrolyte Balance + Multivitamins” with a Thai-format nutrition panel. Three dated rounds of text fixes: 24, 26 and 29 Oct.</p></div>
+          </article>
+          <article class="ev w2">
+            <div class="pic" style="--ar:16 / 9"><div class="trio"><img src="assets/img/sachet-strawberry.png" alt="Strawberry sachet" loading="lazy"><img src="assets/img/sachet-lychee.png" alt="Lychee sachet" loading="lazy"><img src="assets/img/sachet-lemon.png" alt="Lemon sachet" loading="lazy"></div></div>
+            <div class="cap"><span class="when"><b>08</b> · 22 Oct</span><h4>Printed and photographed</h4><p>The printed sachets photographed and cut out in Photoshop. These replaced the 3D mockups across the website.</p></div>
+          </article>
+          <article class="ev sum w2">
+            <div class="cap">
+              <span class="label">What stayed, what changed</span>
+              <ul>
+                <li><span>Stayed</span><span>Colour-field front, oxblood base band, the wordmark, “Revive your ritual”.</span></li>
+                <li><span>Changed</span><span>The product name and tagline, route by route and market by market.</span></li>
+                <li><span>Per market</span><span>UAE, Nepal and Thailand each needed their own panels and wording.</span></li>
+                <li><span>Last</span><span>Real photography replaced every render.</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
