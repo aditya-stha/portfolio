@@ -1,0 +1,575 @@
+<title>Edit Room Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a light table. Work is laid out like frames on a contact sheet, each tagged with a slate line (format · length · tool). */
+:root {
+  --paper: #ECEBE7;      /* lightbox ground */
+  --sheet: #F8F8F6;      /* card / frame */
+  --ink: #16151A;
+  --muted: #5F5D66;
+  --rule: rgba(22, 21, 26, .16);
+  --mag: #C8156A;        /* process magenta: registration + highlights */
+  --mag-soft: rgba(200, 21, 106, .12);
+  --nv-deep: #1A0518;    /* Nutravey case study band (fixed, both themes) */
+  --nv-lift: #2D0F2A;
+  --nv-cream: #F2ECE0;
+  --nv-muted: #C9B9C4;
+  --nv-sand: #E8DDD0;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111013; --sheet: #1B1A1F; --ink: #EDECE9; --muted: #A09DA8;
+    --rule: rgba(237, 236, 233, .16); --mag: #F0549B; --mag-soft: rgba(240, 84, 155, .16);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111013; --sheet: #1B1A1F; --ink: #EDECE9; --muted: #A09DA8;
+  --rule: rgba(237, 236, 233, .16); --mag: #F0549B; --mag-soft: rgba(240, 84, 155, .16);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.55;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+
+.label {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.label b { color: var(--mag); font-weight: 500; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: .98; }
+h2 {
+  font-size: clamp(34px, 5.2vw, 64px); font-weight: 800;
+  font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-transform: uppercase;
+}
+h3 { font-size: 22px; font-weight: 700; font-variation-settings: "wdth" 112; line-height: 1.15; }
+p { margin: 0; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 60ch; color: var(--ink); }
+.dim { color: var(--muted); }
+.fill { border-bottom: 1.5px dashed var(--mag); }
+
+/* ── top bar ── */
+.top { border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--mag); }
+
+/* ── hero ── */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding-block: clamp(40px, 6vw, 80px) 40px; align-items: start; }
+.hero h1 {
+  font-size: clamp(44px, 5.6vw, 80px); font-weight: 900; text-transform: uppercase;
+  font-variation-settings: "wdth" 125; letter-spacing: -.02em; line-height: .9;
+}
+.hero h1 span { display: block; }
+.hero h1 .reg { color: var(--mag); }
+.hero .lede { margin-top: 28px; }
+.slate {
+  margin-top: 32px; border: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--sheet);
+}
+.slate > div { padding: 12px 14px; border-top: 1px solid var(--rule); min-width: 0; }
+.slate > div:nth-child(-n+2) { border-top: 0; }
+.slate > div:nth-child(odd) { border-right: 1px solid var(--rule); }
+.slate .v { font-family: var(--display); font-weight: 700; font-size: 17px; font-variation-settings: "wdth" 110; margin-top: 2px; overflow-wrap: anywhere; }
+.slate .wide { grid-column: 1 / -1; border-right: 0 !important; }
+.stripes { height: 14px; background: repeating-linear-gradient(-45deg, var(--ink) 0 12px, var(--sheet) 12px 24px); border-bottom: 1px solid var(--ink); grid-column: 1 / -1; padding: 0 !important; border-top: 0 !important; }
+
+.reelhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.toggle {
+  font: inherit; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: 999px;
+  padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.toggle .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--mag); }
+.toggle[aria-pressed="true"] { border-color: var(--mag); color: var(--mag); }
+.toggle[aria-pressed="true"] .dot { background: var(--mag); }
+
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.reel { display: grid; gap: 10px; min-width: 0; }
+.phone {
+  position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 16px; overflow: hidden;
+  background: #000; box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0,0,0,.55);
+  cursor: pointer;
+}
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc {
+  position: absolute; left: 8px; top: 8px; font-family: var(--mono); font-size: 10.5px; color: #fff;
+  background: rgba(0,0,0,.55); padding: 3px 6px; border-radius: 4px; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.zones { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.show-zones .zones { opacity: 1; }
+.zones .z { position: absolute; background: repeating-linear-gradient(45deg, rgba(240,84,155,.55) 0 4px, rgba(240,84,155,.12) 4px 10px); }
+.zones .bottom { left: 0; right: 0; bottom: 0; height: 20%; border-top: 1.5px dashed #F0549B; }
+.zones .right { right: 0; top: 0; bottom: 20%; width: 13.9%; border-left: 1.5px dashed #F0549B; }
+.zones .tag { position: absolute; left: 8px; bottom: calc(20% + 6px); font-family: var(--mono); font-size: 9.5px; color: #fff; background: #C8156A; padding: 2px 5px; border-radius: 3px; letter-spacing: .06em; }
+.reel h3 { font-size: 16px; }
+.reel .spec { font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.5; }
+.zonenote { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 62ch; }
+
+/* ── sections ── */
+section { padding-block: clamp(56px, 8vw, 104px) 0; }
+.sechead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--ink); margin-bottom: 28px; }
+.sechead .label { grid-column: 1 / -1; }
+
+/* graphics grid */
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.frame { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.frame button { all: unset; cursor: zoom-in; display: block; border-radius: 4px; overflow: hidden; background: var(--sheet); }
+.frame button:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
+.frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .4s ease; }
+.frame button:hover img { transform: scale(1.025); }
+.frame figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.frame figcaption .label { font-size: 10.5px; white-space: nowrap; }
+
+/* packaging */
+.pack { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+.panel { background: var(--nv-sand); border-radius: 4px; overflow: hidden; min-width: 0; }
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.boxes img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.sachets { display: flex; justify-content: center; align-items: center; gap: 6%; aspect-ratio: 2.4; max-width: 100%; }
+.sachets img { height: 84%; width: auto; filter: drop-shadow(0 14px 18px rgba(61,19,34,.25)); }
+.sachets img:nth-child(1) { transform: rotate(-7deg) translateY(4%); }
+.sachets img:nth-child(3) { transform: rotate(7deg) translateY(4%); }
+.swatches { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 16px; }
+.sw { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.sw i { width: 28px; height: 28px; border-radius: 50%; display: block; }
+.sw .label { display: block; font-size: 10.5px; }
+
+/* case study band */
+.case { margin-top: clamp(56px, 8vw, 104px); background: var(--nv-deep); color: var(--nv-cream); padding-block: clamp(56px, 8vw, 104px); }
+.case .label { color: var(--nv-muted); }
+.case .label b { color: #F0549B; }
+.case .sechead { border-color: rgba(242,236,224,.35); }
+.case .lede { color: var(--nv-cream); }
+.case h2 .accent { color: #E7C93A; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(242,236,224,.2); border-bottom: 1px solid rgba(242,236,224,.2); margin-bottom: 40px; }
+.facts > div { padding: 20px 18px 20px 0; min-width: 0; }
+.facts > div + div { border-left: 1px solid rgba(242,236,224,.2); padding-left: 18px; }
+.facts .n { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3.6vw, 46px); font-variation-settings: "wdth" 118; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts p { font-size: 14px; color: var(--nv-muted); margin-top: 8px; }
+
+.workstreams { display: grid; gap: 48px; }
+.ws { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 20px 40px; align-items: start; }
+.ws .txt { display: grid; gap: 12px; }
+.ws .txt p { color: var(--nv-muted); font-size: 16px; }
+.ws .txt ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.ws .txt li { padding-left: 16px; position: relative; color: var(--nv-cream); }
+.ws .txt li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 1px; background: #F0549B; }
+.shots { display: grid; gap: 12px; min-width: 0; }
+.shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots.site { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); align-items: end; }
+.shots img { width: 100%; border-radius: 4px; background: var(--nv-lift); }
+.shots .page { aspect-ratio: 1000 / 1414; object-fit: cover; object-position: top; }
+.shots .mob { border-radius: 14px; border: 3px solid #2D0F2A; }
+.result {
+  margin-top: 4px; border: 1px solid rgba(242,236,224,.25); border-radius: 4px; padding: 16px 18px; display: grid; gap: 10px;
+}
+.result .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: baseline; font-variant-numeric: tabular-nums; font-size: 15px; }
+.result .row .from { color: var(--nv-muted); text-decoration: line-through; text-decoration-color: rgba(201,185,196,.6); }
+.result .row .to { font-family: var(--display); font-weight: 800; font-size: 20px; font-variation-settings: "wdth" 115; color: #E7C93A; }
+.result .row .pct { font-family: var(--mono); font-size: 11.5px; color: #F0549B; }
+.pipeline { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; }
+.pipeline span { border: 1px solid rgba(242,236,224,.3); padding: 5px 9px; border-radius: 999px; color: var(--nv-cream); }
+.pipeline span + span::before { content: "→ "; color: #F0549B; }
+
+/* range */
+.range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.col { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 22px 22px 8px; min-width: 0; }
+.col.alt { background: transparent; border-style: dashed; }
+.col h3 { margin: 6px 0 14px; }
+.skill { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.skill strong { font-weight: 650; }
+.skill .label { font-size: 10.5px; text-align: right; }
+.skill p { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+
+/* first month */
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: wk; }
+.plan > div { border-top: 3px solid var(--ink); padding-top: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.plan p { font-size: 15.5px; color: var(--muted); }
+
+/* contact */
+.contact { padding-block: clamp(56px, 8vw, 104px) 64px; }
+.contact .slate { margin-top: 28px; max-width: 760px; }
+.contact h2 { font-size: clamp(40px, 7vw, 96px); }
+.foot { border-top: 1px solid var(--rule); }
+.foot .wrap { padding-block: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* lightbox */
+dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; }
+dialog::backdrop { background: rgba(10, 8, 12, .86); }
+dialog img { max-height: 84vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 4px; }
+dialog p { color: #EDECE9; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-align: center; margin-top: 10px; }
+dialog button { position: absolute; top: 6px; right: 6px; font: inherit; font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,.6); color: #fff; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+
+/* responsive */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .facts > div:nth-child(n+3) { border-top: 1px solid rgba(242,236,224,.2); }
+  .pack, .range, .sechead { grid-template-columns: minmax(0, 1fr); }
+  .sachets { aspect-ratio: 4 / 3; }
+  .hero h1 { font-size: clamp(44px, 12vw, 96px); }
+  .plan { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .reels { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .reel { scroll-snap-align: start; }
+  .shots.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots.three img:nth-child(3) { display: none; }
+  .slate { grid-template-columns: minmax(0, 1fr); }
+  .slate > div { border-right: 0 !important; }
+  .slate > div:nth-child(2) { border-top: 1px solid var(--rule); }
+  .result .row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .result .row .pct { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <span class="label"><b>●</b> Portfolio · 2026–27</span>
+    <nav class="label" aria-label="Sections">
+      <a href="#graphics">Graphics</a>
+      <a href="#packaging">Packaging</a>
+      <a href="#case">Case study</a>
+      <a href="#range">Range</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="label">Applying for <b>On-campus Photo, Graphics &amp; Video Editor</b></p>
+        <h1 style="margin-top:18px">
+          <span>Photo.</span>
+          <span>Graphics.</span>
+          <span class="reg">Video.</span>
+        </h1>
+        <p class="lede">I edit like a marketer. Every cut, crop and caption has a job to do, and I built a brand from zero to learn what that job is.</p>
+        <div class="slate" aria-label="About me">
+          <div class="stripes" aria-hidden="true"></div>
+          <div><span class="label">Name</span><div class="v"><span class="fill" data-fill="name">Your Name</span></div></div>
+          <div><span class="label">Studying</span><div class="v"><span class="fill" data-fill="study">Programme, Year</span></div></div>
+          <div><span class="label">Edits in</span><div class="v">Photoshop · Illustrator · Lightroom · DaVinci Resolve · Blender</div></div>
+          <div><span class="label">Turnaround</span><div class="v">Event reel in 48 hours</div></div>
+          <div class="wide"><span class="label">Also brings</span><div class="v">Brand identity · packaging · content strategy · paid social · web</div></div>
+        </div>
+      </div>
+
+      <div id="video">
+        <div class="reelhead">
+          <span class="label">Showreel · 3 reels · vertical</span>
+          <button class="toggle" id="zoneToggle" type="button" aria-pressed="false"><span class="dot"></span>Show Reels UI zones</button>
+        </div>
+        <div class="reels" id="reels">
+          <article class="reel">
+            <div class="phone" tabindex="0" aria-label="The Everyday Ritual reel, 32 seconds">
+              <video src="assets/reels/everyday-ritual.mp4" poster="assets/reels/everyday-ritual.jpg" muted loop playsinline preload="metadata"></video>
+              <span class="tc">00:00:00:00</span>
+              <div class="zones" aria-hidden="true"><div class="z bottom"></div><div class="z right"></div><span class="tag">UI ZONE</span></div>
+            </div>
+            <h3>Everyday Ritual</h3>
+            <p class="spec">Flagship brand reel · 32 s · 30 fps<br>Opens on a definition of “ritual”, then cuts from sunrise to the first pour</p>
+          </article>
+          <article class="reel">
+            <div class="phone" tabindex="0" aria-label="Citrus pour reel, 24 seconds">
+              <video src="assets/reels/citrus-pour.mp4" poster="assets/reels/citrus-pour.jpg" muted loop playsinline preload="metadata"></video>
+              <span class="tc">00:00:00:00</span>
+              <div class="zones" aria-hidden="true"><div class="z bottom"></div><div class="z right"></div><span class="tag">UI ZONE</span></div>
+            </div>
+            <h3>Citrus: the pour</h3>
+            <p class="spec">Taste reel · 24 s · 30 fps<br>Fruit, glass, colour bloom, wordmark close</p>
+          </article>
+          <article class="reel">
+            <div class="phone" tabindex="0" aria-label="Black Friday teaser reel, 12 seconds">
+              <video src="assets/reels/black-friday-teaser.mp4" poster="assets/reels/black-friday-teaser.jpg" muted loop playsinline preload="metadata"></video>
+              <span class="tc">00:00:00:00</span>
+              <div class="zones" aria-hidden="true"><div class="z bottom"></div><div class="z right"></div><span class="tag">UI ZONE</span></div>
+            </div>
+            <h3>Black Friday teaser</h3>
+            <p class="spec">3D · 12 s · 30 fps<br>Blender 5.2 EEVEE, scene scripted in Python</p>
+          </article>
+        </div>
+        <p class="zonenote">Each reel hooks in the first 2 seconds and keeps its type and product clear of the bottom 20% and the right edge, where Instagram puts its captions and buttons. Turn on the UI zones to check.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="graphics">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="label">Graphics · <b>Campaign key visuals</b></span>
+        <h2>Posters that<br>stop the scroll</h2>
+        <p class="lede dim">Feed posts and posters for the “Revive your ritual” campaign. Each pairs one image with one line, and the type sits where it won’t fight the subject. Tap any frame to see it full size.</p>
+      </div>
+      <div class="grid4" id="gallery">
+        <figure class="frame"><button type="button" data-cap="Your daily hydration ritual · 4:5 feed"><img src="assets/img/poster-02.jpg" alt="Tennis player on a red court with the line Your daily hydration ritual" loading="lazy"></button><figcaption><span>Daily ritual</span><span class="label">4:5 feed</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="More than water · 4:5 feed"><img src="assets/img/moment-01.jpg" alt="Water surface with the line More than water" loading="lazy"></button><figcaption><span>More than water</span><span class="label">4:5 feed</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="The run ritual · poster"><img src="assets/img/poster-01.jpg" alt="Black and white runner on a track, The run ritual" loading="lazy"></button><figcaption><span>The run ritual</span><span class="label">Poster</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="Despite the odds · 4:5 feed"><img src="assets/img/moment-03.jpg" alt="Runner on a red track, Despite the odds" loading="lazy"></button><figcaption><span>Despite the odds</span><span class="label">4:5 feed</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="Focus in every move · poster"><img src="assets/img/poster-05.jpg" alt="Pilates reformer pose, Focus in every move" loading="lazy"></button><figcaption><span>Focus in every move</span><span class="label">Poster</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="Unity through routine · poster"><img src="assets/img/poster-03.jpg" alt="Two players walking on a court, Unity through routine" loading="lazy"></button><figcaption><span>Unity through routine</span><span class="label">Poster</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="Prepare to tear it up · 4:5 feed"><img src="assets/img/moment-06.jpg" alt="Pool water with the line Prepare to tear it up" loading="lazy"></button><figcaption><span>Tear it up</span><span class="label">4:5 feed</span></figcaption></figure>
+        <figure class="frame"><button type="button" data-cap="Different people, same ritual · 4:5 feed"><img src="assets/img/moment-04.jpg" alt="Two runners from above, Different, same" loading="lazy"></button><figcaption><span>Different, same</span><span class="label">4:5 feed</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="packaging">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="label">Graphics · <b>Packaging</b></span>
+        <h2>One system,<br>three flavours</h2>
+        <p class="lede dim">Cartons and sachets for three flavours. The layout stays fixed and only the colour field changes, so the range reads as one family on a shelf and in a feed.</p>
+      </div>
+      <div class="pack">
+        <div class="panel boxes">
+          <img src="assets/img/box-strawberry.jpg" alt="Strawberry Surge carton" loading="lazy">
+          <img src="assets/img/box-lychee.jpg" alt="Lychee Lush carton" loading="lazy">
+          <img src="assets/img/box-lemon.jpg" alt="Lemon Zest carton" loading="lazy">
+        </div>
+        <div class="panel">
+          <div class="sachets">
+            <img src="assets/img/sachet-strawberry.png" alt="Strawberry sachet" loading="lazy">
+            <img src="assets/img/sachet-lychee.png" alt="Lychee sachet" loading="lazy">
+            <img src="assets/img/sachet-lemon.png" alt="Lemon sachet" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#C41B4A"></i><span>Strawberry Surge<span class="label">#C41B4A</span></span></div>
+        <div class="sw"><i style="background:#AA4198"></i><span>Lychee Lush<span class="label">#AA4198</span></span></div>
+        <div class="sw"><i style="background:#C9A810"></i><span>Lemon Zest<span class="label">#C9A810</span></span></div>
+        <div class="sw"><i style="background:#3D1322"></i><span>Oxblood base<span class="label">#3D1322</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="case">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="label">Case study · <b>Nutravey</b> · UAE · 2026</span>
+        <h2>A brand I built<br><span class="accent">from zero</span></h2>
+        <p class="lede">Nutravey is an electrolyte drink mix sold in the UAE. I did the work of a small agency myself: identity, packaging, the store, the content and the ads. This is the experience I would bring to campus.</p>
+      </div>
+
+      <div class="facts">
+        <div><div class="n">106</div><p>pages in the Visual Brand Bible, Edition II</p></div>
+        <div><div class="n">3</div><p>flavours on one packaging system</p></div>
+        <div><div class="n">14</div><p>reel briefs in a five-week content plan</p></div>
+        <div><div class="n">1</div><p>person doing strategy, shooting, editing, 3D, copy and ads</p></div>
+      </div>
+
+      <div class="workstreams">
+        <div class="ws">
+          <div class="txt">
+            <span class="label">Brand</span>
+            <h3>Identity and art direction</h3>
+            <p>I wrote the rules first, so every later post could be made quickly and still look like the brand.</p>
+            <ul>
+              <li>Wordmark, type pairing and colour system</li>
+              <li>Photography rules and six repeatable post layouts</li>
+              <li>Claims rules: nothing beyond what the label supports</li>
+            </ul>
+          </div>
+          <div class="shots three">
+            <img class="page" src="assets/img/bible-p001.jpg" alt="Brand bible cover: Make the ritual desirable" loading="lazy">
+            <img class="page" src="assets/img/bible-p021.jpg" alt="Brand bible page: six repeatable layouts" loading="lazy">
+            <img class="page" src="assets/img/bible-p025.jpg" alt="Brand bible page: find your flavour deck" loading="lazy">
+          </div>
+        </div>
+
+        <div class="ws">
+          <div class="txt">
+            <span class="label">Web</span>
+            <h3>The store</h3>
+            <p>I designed and built nutravey.com on Shopify with custom sections, then rebuilt the home page around the buy box after ad traffic was leaving before it reached a button.</p>
+            <ul>
+              <li>Custom Shopify theme sections</li>
+              <li>Headless Next.js storefront as a second build</li>
+              <li>Mobile-first, because ad traffic is mostly phones</li>
+            </ul>
+          </div>
+          <div class="shots site">
+            <img src="assets/img/site-desktop.jpg" alt="nutravey.com home page on desktop" loading="lazy">
+            <img class="mob" src="assets/img/site-mobile.jpg" alt="nutravey.com home page on a phone" loading="lazy">
+          </div>
+        </div>
+
+        <div class="ws">
+          <div class="txt">
+            <span class="label">Marketing</span>
+            <h3>Content system and paid social</h3>
+            <p>I treat content as a pipeline, so it can run every week, not just when inspiration strikes. Every post and ad gets a row in a test log, and I keep or cut it on the numbers.</p>
+            <div class="pipeline" aria-label="Reel pipeline"><span>Idea</span><span>Script</span><span>Shoot</span><span>Edit</span><span>Export</span><span>Test</span></div>
+          </div>
+          <div class="result" aria-label="Meta ads result">
+            <span class="label">Meta ads · after moving budget off the Reels placement · Nov 2026</span>
+            <div class="row"><span>Cost per site visit</span><span class="from">AED 22</span><span class="to">AED 14</span><span class="pct">−36%</span></div>
+            <div class="row"><span>Cost per add-to-cart</span><span class="from">AED 178</span><span class="to">AED 99</span><span class="pct">−44%</span></div>
+            <p class="dim" style="font-size:14px;color:var(--nv-muted)">I read the numbers, moved the spend and wrote down what changed. On campus, that is the difference between posting and knowing what works.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="range">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="label">Range</span>
+        <h2>The job,<br>and then some</h2>
+        <p class="lede dim">The left column is the role you’re hiring for. The right column is what you get on top, without hiring anyone else.</p>
+      </div>
+      <div class="range">
+        <div class="col">
+          <span class="label"><b>The role</b></span>
+          <h3>Editing</h3>
+          <div class="skill"><strong>Photo editing</strong><span class="label">Lightroom · Photoshop</span><p>Retouching, colour grading and cut-outs, with consistent looks across a whole shoot.</p></div>
+          <div class="skill"><strong>Graphics</strong><span class="label">Illustrator · Photoshop</span><p>Posters, social posts, print and event material, built as templates other people can reuse.</p></div>
+          <div class="skill"><strong>Video editing</strong><span class="label">DaVinci Resolve</span><p>Reels, recaps and interviews cut for 9:16 and 16:9, with captions burned in and platform UI zones respected.</p></div>
+          <div class="skill"><strong>Motion and 3D</strong><span class="label">Blender · code</span><p>Animated type, product renders, and graphics generated from data so they update without a redraw.</p></div>
+        </div>
+        <div class="col alt">
+          <span class="label"><b>Also on the team</b></span>
+          <h3>Beyond the edit</h3>
+          <div class="skill"><strong>Brand design</strong><span class="label">Identity · guidelines</span><p>Logos, colour and type systems, and guidelines a whole team can follow.</p></div>
+          <div class="skill"><strong>Content strategy</strong><span class="label">Calendars · briefs</span><p>Monthly plans, reel briefs and captions that tie each post to a goal.</p></div>
+          <div class="skill"><strong>Paid social</strong><span class="label">Meta ads · testing</span><p>Creative testing, placement and budget decisions, read against real results.</p></div>
+          <div class="skill"><strong>Web</strong><span class="label">Shopify · Next.js</span><p>Landing pages and sites, so an event or campaign has somewhere to send people.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first-month">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="label">If you hire me · <b>First month</b></span>
+        <h2>What I’d do<br>first</h2>
+        <p class="lede dim">A starting plan. I’d adjust it after the first week of listening to the team.</p>
+      </div>
+      <div class="plan">
+        <div><span class="label">Week 1</span><h3>Learn the house style</h3><p>Collect the logos, fonts and past work in one shared folder, and write a one-page guide so every poster and post starts from the same place.</p></div>
+        <div><span class="label">Weeks 2–3</span><h3>Templates and a recap format</h3><p>Build event poster and social templates that other offices can fill in, plus a reel format for event recaps that I can turn around in 48 hours.</p></div>
+        <div><span class="label">Week 4</span><h3>Measure and report</h3><p>Track reach, saves and shares per post, and share a short monthly note on what worked so the next month’s content gets better.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="label">Contact</span>
+      <h2 style="margin-top:14px">Let’s make<br>the next one</h2>
+      <div class="slate">
+        <div class="stripes" aria-hidden="true"></div>
+        <div><span class="label">Email</span><div class="v"><span class="fill" data-fill="email">you@university.edu</span></div></div>
+        <div><span class="label">Phone</span><div class="v"><span class="fill" data-fill="phone">+971 00 000 0000</span></div></div>
+        <div><span class="label">Instagram</span><div class="v"><span class="fill" data-fill="instagram">@yourhandle</span></div></div>
+        <div><span class="label">Live work</span><div class="v"><a href="https://www.nutravey.com" target="_blank" rel="noopener">nutravey.com</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap label">
+    <span>All work shown: Nutravey, 2026</span>
+    <span>Reels muted · tap to play or pause</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Full size image">
+  <button type="button" id="lbClose">Close ✕</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
+<script>
+// Fill these in once, and every placeholder on the page updates.
+const ME = {
+  name: "",       // e.g. "Aditya S."
+  study: "",      // e.g. "BSc Media Design, Year 2"
+  email: "",
+  phone: "",
+  instagram: ""
+};
+document.querySelectorAll("[data-fill]").forEach(el => {
+  const v = ME[el.dataset.fill];
+  if (v) { el.textContent = v; el.classList.remove("fill"); }
+});
+
+// Reels: autoplay muted when on screen (unless reduced motion), tap to toggle, live timecode at 30 fps.
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phones = [...document.querySelectorAll(".phone")];
+const tc = s => {
+  const f = Math.floor((s % 1) * 30), t = Math.floor(s);
+  const p = n => String(n).padStart(2, "0");
+  return `00:${p(Math.floor(t / 60))}:${p(t % 60)}:${p(f)}`;
+};
+phones.forEach(ph => {
+  const v = ph.querySelector("video"), label = ph.querySelector(".tc");
+  const toggle = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+  ph.addEventListener("click", toggle);
+  ph.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+  const tick = () => { label.textContent = tc(v.currentTime || 0); if (!v.paused) requestAnimationFrame(tick); };
+  v.addEventListener("play", tick);
+  v.addEventListener("seeked", tick);
+});
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const v = en.target.querySelector("video");
+    if (en.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.4 });
+  phones.forEach(p => io.observe(p));
+}
+
+// Reels UI safe zones
+const zt = document.getElementById("zoneToggle"), reels = document.getElementById("reels");
+zt.addEventListener("click", () => {
+  const on = zt.getAttribute("aria-pressed") !== "true";
+  zt.setAttribute("aria-pressed", String(on));
+  reels.classList.toggle("show-zones", on);
+});
+
+// Lightbox
+const dlg = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+document.querySelectorAll("#gallery button").forEach(b => b.addEventListener("click", () => {
+  const img = b.querySelector("img");
+  lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = b.dataset.cap;
+  if (dlg.showModal) dlg.showModal();
+}));
+document.getElementById("lbClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
